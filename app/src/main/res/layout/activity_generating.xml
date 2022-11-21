@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".GeneratingActivity">
+
+    <TextView
+        android:id="@+id/loading"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10dp"
+        android:layout_marginTop="76dp"
+        android:layout_marginRight="10dp"
+        android:fontFamily="monospace"
+        android:text="@string/generating_maze"
+        android:textAlignment="textStart"
+        android:textSize="30sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/loading" />
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:text="@string/in_the_meantime"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/progressBar" />
+
+    <TextView
+        android:id="@+id/selectDriver"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:text="@string/select_driver"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView" />
+
+    <RadioGroup
+        android:id="@+id/radioGroupDriver"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation='horizontal'
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.494"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/selectDriver">
+
+        <RadioButton
+            android:id="@+id/radioButtonManual"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:onClick="selectButton"
+            android:text="@string/manual"
+            app:layout_constraintTop_toBottomOf="@+id/selectDriver"
+            tools:layout_editor_absoluteX="51dp" />
+
+        <RadioButton
+            android:id="@+id/radioButtonWallfollower"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="30dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginRight="30dp"
+            android:onClick="selectButton"
+            android:text="@string/wallfollower"
+            app:layout_constraintTop_toBottomOf="@+id/selectDriver"
+            tools:layout_editor_absoluteX="150dp" />
+
+        <RadioButton
+            android:id="@+id/radioButtonWizard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:onClick="selectButton"
+            android:text="@string/wizard"
+            app:layout_constraintTop_toBottomOf="@+id/selectDriver"
+            tools:layout_editor_absoluteX="285dp" />
+    </RadioGroup>
+
+    <TextView
+        android:id="@+id/selectRobotSensorState"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="100dp"
+        android:layout_marginEnd="10dp"
+        android:text="@string/select_robot_config"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/radioGroupDriver" />
+
+    <RadioGroup
+        android:id="@+id/radioGroupRobot"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="10dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/selectRobotSensorState">
+
+        <RadioButton
+            android:id="@+id/radioButtonPremium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:onClick="selectButton"
+            android:text="@string/premium"
+            app:layout_constraintTop_toBottomOf="@+id/selectRobotSensorState"
+            tools:layout_editor_absoluteX="51dp" />
+
+        <RadioButton
+            android:id="@+id/radioButtonMediocre"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:onClick="selectButton"
+            android:text="@string/mediocre"
+            app:layout_constraintTop_toBottomOf="@+id/selectRobotSensorState"
+            tools:layout_editor_absoluteX="150dp" />
+
+        <RadioButton
+            android:id="@+id/radioButtonSoso"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:onClick="selectButton"
+            android:text="@string/soso"
+            app:layout_constraintTop_toBottomOf="@+id/selectRobotSensorState"
+            tools:layout_editor_absoluteX="285dp" />
+    </RadioGroup>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">AMazeByRachelZheng</string>
+    <string name="welcome">Welcome!</string>
+    <string name="mazeSize">Select a Skill Level:</string>
+    <string name="mazeAlgorithm">Select a Maze Algorithm:</string>
+    <string name="generating_maze">Generating maze ...</string>
+    <string name="in_the_meantime">In the meantime ...</string>
+    <string name="select_driver">Select a Driver:</string>
+    <string name="select_robot_config">Select a Robot Configuration:</string>
+    <string name="manual">Manual</string>
+    <string name="wallfollower">Wallfollower</string>
+    <string name="wizard">Wizard</string>
+    <string name="premium">Premium</string>
+    <string name="mediocre">Mediocre</string>
+    <string name="soso">SoSo</string>
+</resources>
