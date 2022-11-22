@@ -2,26 +2,36 @@ package edu.wm.cs.cs301.RachelZheng;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.util.Random;
+
 public class AMazeActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
+    static final String MAZE_SIZE="edu.wm.cs.cs301.RachelZheng.MAZE_SIZE";
+    static final String MAZE_ALGORITHM="edu.wm.cs.cs301.RachelZheng.MAZE_ALGORITHM";
+    static final String MAZE_ROOMS="edu.wm.cs.cs301.RachelZheng.MAZE_ROOMS";
+    static final String SHARED_PREFS="sharedPrefs";
     SeekBar seekBar; //seekbar for choosing maze size
     TextView progressNum;
     int mazeSize;
     String mazeAlgorithm;
     Boolean rooms;
+    int seed;
     Spinner algorithmSpinner;
     Spinner roomSpinner;
-    String[] algorithmList = { "DFS", "Prims", "Boruvka" };
-    String[] roomOptIn = {"Yes", "No"};
+    final String[] algorithmList = { "DFS", "Prims", "Boruvka" };
+    final String[] roomOptIn = {"Yes", "No"};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -62,28 +72,76 @@ public class AMazeActivity extends AppCompatActivity implements AdapterView.OnIt
 
         algorithmSpinner = findViewById(R.id.spinner);
         algorithmSpinner.setOnItemSelectedListener(this);
-
         ArrayAdapter ad = new ArrayAdapter (this, android.R.layout.simple_spinner_item, algorithmList);
-
         ad.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-
         algorithmSpinner.setAdapter(ad);
+
 
         roomSpinner = findViewById(R.id.spinner2);
         roomSpinner.setOnItemSelectedListener(this);
-
         ArrayAdapter ad2 = new ArrayAdapter (this, android.R.layout.simple_spinner_item, roomOptIn);
-
         ad2.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-
         roomSpinner.setAdapter(ad2);
+
+        Random random = new Random();
+        seed=random.nextInt();
+
+        Button revisit = (Button) findViewById(R.id.button3);
+        revisit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                loadOldMazeConfig();
+                Log.v("revisit","Revisit Configurations: "+"maze size: "+mazeSize+" maze algorithm: "+mazeAlgorithm+" rooms: "+rooms+" seed: "+seed);
+                openGeneratingActivity();
+            }
+        });
+
+        Button explore = (Button) findViewById(R.id.button4);
+        explore.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                saveMazeConfigs();
+                Log.v("explore","Explore Configurations: "+"maze size: "+mazeSize+" maze algorithm: "+mazeAlgorithm+" rooms: "+rooms+" seed: "+seed);
+                openGeneratingActivity();
+            }
+        });
+    }
+
+    private void loadOldMazeConfig() {
+        SharedPreferences sp = getSharedPreferences(SHARED_PREFS, MODE_PRIVATE);
+        mazeSize=sp.getInt("oldMazeSize", 0);
+        mazeAlgorithm=sp.getString("oldMazeAlgorithm", "");
+        rooms=sp.getBoolean("oldRooms", true);
+        seed=sp.getInt("oldSeed", 0);
+
+    }
+
+    private void saveMazeConfigs() {
+        SharedPreferences sp = getSharedPreferences(SHARED_PREFS, MODE_PRIVATE);
+        SharedPreferences.Editor editor = sp.edit();
+        editor.putInt("oldMazeSize", mazeSize);
+        editor.putString("oldMazeAlgorithm", mazeAlgorithm);
+        editor.putBoolean("oldRooms", rooms);
+        editor.putInt("oldSeed", seed);
+        editor.apply();
+    }
+
+    private void openGeneratingActivity() {
+        Intent intent=new Intent(this, GeneratingActivity.class);
+        intent.putExtra(MAZE_SIZE, mazeSize);
+        intent.putExtra(MAZE_ALGORITHM, mazeAlgorithm);
+        intent.putExtra(MAZE_ROOMS, rooms);
+        startActivity(intent);
     }
 
 
     @Override
     public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-        mazeAlgorithm=algorithmList[i];
-        rooms= roomOptIn[i].equals("Yes");
+        algorithmSpinner = (Spinner)findViewById(R.id.spinner);
+        roomSpinner = (Spinner) findViewById(R.id.spinner2);
+
+        mazeAlgorithm= (String) algorithmSpinner.getSelectedItem();
+        rooms = roomSpinner.getSelectedItem().equals("Yes");
         Toast.makeText(this,"MazeAlgorithm: " + mazeAlgorithm+ "\n"+" Rooms: "+rooms, Toast.LENGTH_LONG).show();
         Log.v("AMazeActivity", "MazeAlgorithm: " + mazeAlgorithm);
         Log.v("AMazeActivity", "Rooms: " + rooms);

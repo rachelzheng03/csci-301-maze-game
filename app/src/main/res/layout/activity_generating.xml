@@ -103,7 +103,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
-        android:layout_marginTop="100dp"
+        android:layout_marginTop="8dp"
         android:layout_marginEnd="10dp"
         android:text="@string/select_robot_config"
         app:layout_constraintEnd_toEndOf="parent"
@@ -116,11 +116,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="8dp"
         android:layout_marginEnd="10dp"
+        android:gravity="center_horizontal"
         android:orientation="horizontal"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintHorizontal_bias="0.558"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/selectRobotSensorState">
 
@@ -138,7 +139,9 @@
             android:id="@+id/radioButtonMediocre"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginLeft="15dp"
             android:layout_marginTop="4dp"
+            android:layout_marginRight="15dp"
             android:onClick="selectButton"
             android:text="@string/mediocre"
             app:layout_constraintTop_toBottomOf="@+id/selectRobotSensorState"
@@ -149,8 +152,19 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
+            android:layout_marginRight="15dp"
             android:onClick="selectButton"
             android:text="@string/soso"
+            app:layout_constraintTop_toBottomOf="@+id/selectRobotSensorState"
+            tools:layout_editor_absoluteX="285dp" />
+
+        <RadioButton
+            android:id="@+id/radioButtonShaky"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:onClick="selectButton"
+            android:text="@string/shaky"
             app:layout_constraintTop_toBottomOf="@+id/selectRobotSensorState"
             tools:layout_editor_absoluteX="285dp" />
     </RadioGroup>

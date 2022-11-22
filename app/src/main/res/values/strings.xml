@@ -13,4 +13,8 @@
     <string name="premium">Premium</string>
     <string name="mediocre">Mediocre</string>
     <string name="soso">SoSo</string>
+    <string name="shaky">Shaky</string>
+    <string name="revisit">Revisit</string>
+    <string name="explore">Explore</string>
+
 </resources>
