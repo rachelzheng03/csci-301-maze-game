@@ -6,4 +6,14 @@
     android:layout_height="match_parent"
     tools:context=".PlayAnimationActivity">
 
+    <Button
+        android:id="@+id/g2l_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="G2L"
+        android:onClick="clickToLosing"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>
