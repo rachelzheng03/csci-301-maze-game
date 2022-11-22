@@ -11,7 +11,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginLeft="10dp"
-        android:layout_marginTop="76dp"
+        android:layout_marginTop="150dp"
         android:layout_marginRight="10dp"
         android:fontFamily="monospace"
         android:text="@string/generating_maze"
@@ -25,9 +25,10 @@
     <ProgressBar
         android:id="@+id/progressBar"
         style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginLeft="10dp"
+        android:layout_marginTop="10dp"
         android:layout_marginRight="10dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -38,8 +39,10 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
+        android:layout_marginTop="50dp"
         android:layout_marginEnd="10dp"
         android:text="@string/in_the_meantime"
+        android:textSize="25sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/progressBar" />
@@ -49,8 +52,10 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
         android:layout_marginEnd="10dp"
         android:text="@string/select_driver"
+        android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView" />
@@ -70,7 +75,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:onClick="selectButton"
+            android:onClick="clickDriverButton"
             android:text="@string/manual"
             app:layout_constraintTop_toBottomOf="@+id/selectDriver"
             tools:layout_editor_absoluteX="51dp" />
@@ -82,7 +87,7 @@
             android:layout_marginLeft="30dp"
             android:layout_marginTop="4dp"
             android:layout_marginRight="30dp"
-            android:onClick="selectButton"
+            android:onClick="clickDriverButton"
             android:text="@string/wallfollower"
             app:layout_constraintTop_toBottomOf="@+id/selectDriver"
             tools:layout_editor_absoluteX="150dp" />
@@ -92,7 +97,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:onClick="selectButton"
+            android:onClick="clickDriverButton"
             android:text="@string/wizard"
             app:layout_constraintTop_toBottomOf="@+id/selectDriver"
             tools:layout_editor_absoluteX="285dp" />
@@ -106,6 +111,7 @@
         android:layout_marginTop="8dp"
         android:layout_marginEnd="10dp"
         android:text="@string/select_robot_config"
+        android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
@@ -130,7 +136,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:onClick="selectButton"
+            android:onClick="clickRobotConfigButton"
             android:text="@string/premium"
             app:layout_constraintTop_toBottomOf="@+id/selectRobotSensorState"
             tools:layout_editor_absoluteX="51dp" />
@@ -142,7 +148,7 @@
             android:layout_marginLeft="15dp"
             android:layout_marginTop="4dp"
             android:layout_marginRight="15dp"
-            android:onClick="selectButton"
+            android:onClick="clickRobotConfigButton"
             android:text="@string/mediocre"
             app:layout_constraintTop_toBottomOf="@+id/selectRobotSensorState"
             tools:layout_editor_absoluteX="150dp" />
@@ -153,7 +159,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:layout_marginRight="15dp"
-            android:onClick="selectButton"
+            android:onClick="clickRobotConfigButton"
             android:text="@string/soso"
             app:layout_constraintTop_toBottomOf="@+id/selectRobotSensorState"
             tools:layout_editor_absoluteX="285dp" />
@@ -163,10 +169,28 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:onClick="selectButton"
+            android:onClick="clickRobotConfigButton"
             android:text="@string/shaky"
             app:layout_constraintTop_toBottomOf="@+id/selectRobotSensorState"
             tools:layout_editor_absoluteX="285dp" />
     </RadioGroup>
+
+    <TextView
+        android:id="@+id/progressNum"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:text="0%"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/progressBar" />
+
+    <TextView
+        android:id="@+id/textView4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="TextView"
+        tools:layout_editor_absoluteX="114dp"
+        tools:layout_editor_absoluteY="80dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -27,8 +27,41 @@
         </activity>
         <activity
             android:name=".GeneratingActivity"
-            android:parentActivityName=".AMazeActivity"
-            android:exported="false">
+            android:exported="false"
+            android:parentActivityName=".AMazeActivity">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:parentActivityName=".AMazeActivity"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".PlayManuallyActivity"
+            android:exported="false"
+            android:parentActivityName=".AMazeActivity">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".PlayAnimationActivity"
+            android:exported="false"
+            android:parentActivityName=".AMazeActivity">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".WinningActivity"
+            android:exported="false"
+            android:parentActivityName=".AMazeActivity">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".LosingActivity"
+            android:exported="false"
+            android:parentActivityName=".AMazeActivity">
             <meta-data
                 android:name="android.app.lib_name"
                 android:value="" />
