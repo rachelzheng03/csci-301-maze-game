@@ -22,10 +22,17 @@ public class PlayManuallyActivity extends AppCompatActivity {
         setContentView(R.layout.activity_play_manually);
     }
 
+    /**
+     * switch to winning state when shortcut button is pressed
+     * @param view
+     */
     public void clickShortcut(View view) {
         switchToWinning();
     }
 
+    /**
+     * switch to winning state and pass along info for total path length, shortest path length, and energy consumption
+     */
     private void switchToWinning() {
         Intent intent=new Intent(this, WinningActivity.class);
         intent.putExtra(TOTAL_PATH_LENGTH, totalPathLength);
@@ -34,6 +41,9 @@ public class PlayManuallyActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
+    /**
+     * switch to losing state and pass along info for total path length, shortest path length, and energy consumption
+     */
     private void switchToLosing(){
         Intent intent=new Intent(this, LosingActivity.class);
         intent.putExtra(TOTAL_PATH_LENGTH, totalPathLength);
@@ -42,22 +52,42 @@ public class PlayManuallyActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
+    /**
+     * Jump when jump button is clicked. For P6, since there is no maze yet, it just sends a message to logcat
+     * @param view
+     */
     public void clickJump(View view) {
         Log.v("PlayManually", "jump was clicked");
     }
 
+    /**
+     * rotate right when right button is clicked. For P6, since there is no maze yet, it just sends a message to logcat
+     * @param view
+     */
     public void clickRight(View view) {
         Log.v("PlayManually", "right was clicked");
     }
 
+    /**
+     * move forward one when up button is clicked. For P6, since there is no maze yet, it just sends a message to logcat
+     * @param view
+     */
     public void clickUp(View view) {
         Log.v("PlayManually", "up was clicked");
     }
 
+    /**
+     * rotate left when left button is clicked. For P6, since there is no maze yet, it just sends a message to logcat
+     * @param view
+     */
     public void clickLeft(View view) {
         Log.v("PlayManually", "left was clicked");
     }
 
+    /**
+     * move backward when down button is clicked. For P6, since there is no maze yet, it just sends a message to logcat
+     * @param view
+     */
     public void clickDown(View view) {
         Log.v("PlayManually", "down was clicked");
     }

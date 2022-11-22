@@ -18,16 +18,21 @@ import android.widget.Toast;
 import java.util.Random;
 
 public class AMazeActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
+    //variables names for passing with intent
     static final String MAZE_SIZE="edu.wm.cs.cs301.RachelZheng.MAZE_SIZE";
     static final String MAZE_ALGORITHM="edu.wm.cs.cs301.RachelZheng.MAZE_ALGORITHM";
     static final String MAZE_ROOMS="edu.wm.cs.cs301.RachelZheng.MAZE_ROOMS";
     static final String SHARED_PREFS="sharedPrefs";
+    static final String SEED = "edu.wm.cs.cs301.RachelZheng.SEED" ;
+
     SeekBar seekBar; //seekbar for choosing maze size
-    TextView progressNum;
-    int mazeSize;
-    String mazeAlgorithm;
-    Boolean rooms;
-    int seed;
+    TextView progressNum; //text displaying the chosen maze size
+
+    int mazeSize; //selected maze size
+    String mazeAlgorithm; //selected maze algorithm
+    Boolean rooms; //selected room option
+    int seed; //generated int
+
     Spinner algorithmSpinner;
     Spinner roomSpinner;
     final String[] algorithmList = { "DFS", "Prims", "Boruvka" };
@@ -38,6 +43,7 @@ public class AMazeActivity extends AppCompatActivity implements AdapterView.OnIt
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        //default values
         mazeSize=0;
         mazeAlgorithm="DFS";
         rooms=true;
@@ -46,7 +52,7 @@ public class AMazeActivity extends AppCompatActivity implements AdapterView.OnIt
         progressNum=findViewById(R.id.showProgress);
         algorithmSpinner=findViewById(R.id.spinner);
 
-
+        //do something when seekbar value is changed
         seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress,
@@ -60,7 +66,7 @@ public class AMazeActivity extends AppCompatActivity implements AdapterView.OnIt
             public void onStartTrackingTouch(SeekBar seekBar) {
 
             }
-
+            //when user stops dragging thumb, set value of mazeSize to the value the seekbar is currently at
             @Override
             public void onStopTrackingTouch(SeekBar seekBar) {
                 //store maze size in variable to be used later in building maze
@@ -107,6 +113,9 @@ public class AMazeActivity extends AppCompatActivity implements AdapterView.OnIt
         });
     }
 
+    /**
+     * set maze size, maze algorithm, rooms, and seed to the corresponding values of the previous maze
+     */
     private void loadOldMazeConfig() {
         SharedPreferences sp = getSharedPreferences(SHARED_PREFS, MODE_PRIVATE);
         mazeSize=sp.getInt("oldMazeSize", 0);
@@ -116,6 +125,9 @@ public class AMazeActivity extends AppCompatActivity implements AdapterView.OnIt
 
     }
 
+    /**
+     * store maze size, maze algorithm, rooms, and seed so that a user can access it later if needed
+     */
     private void saveMazeConfigs() {
         SharedPreferences sp = getSharedPreferences(SHARED_PREFS, MODE_PRIVATE);
         SharedPreferences.Editor editor = sp.edit();
@@ -126,15 +138,25 @@ public class AMazeActivity extends AppCompatActivity implements AdapterView.OnIt
         editor.apply();
     }
 
+    /**
+     * switch to generating activity and pass along maze configurations so that generating activity can build the maze
+     */
     private void openGeneratingActivity() {
         Intent intent=new Intent(this, GeneratingActivity.class);
         intent.putExtra(MAZE_SIZE, mazeSize);
         intent.putExtra(MAZE_ALGORITHM, mazeAlgorithm);
         intent.putExtra(MAZE_ROOMS, rooms);
+        intent.putExtra(SEED, seed);
         startActivity(intent);
     }
 
-
+    /**
+     * set the selected item to the corresponding field variable (maze algorithm or rooms)
+     * @param adapterView
+     * @param view
+     * @param i - index of selected item
+     * @param l
+     */
     @Override
     public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
         algorithmSpinner = (Spinner)findViewById(R.id.spinner);

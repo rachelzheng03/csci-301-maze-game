@@ -24,13 +24,14 @@ public class LosingActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_losing);
+        // get total path length, shortest path length, and energy consumption from intent
         Intent intent=getIntent();
         String tpl=intent.getStringExtra(TOTAL_PATH_LENGTH);
         String spl=intent.getStringExtra(SHORTEST_PATH_LENGTH);
         String ec= intent.getStringExtra(ENERGY_CONSUMPTION);
         reasonForLoss="battery";
 
-        setContentView(R.layout.activity_winning);
+        //show total path length, shortest path length, and energy consumption on screen
         totalPathLength=findViewById(R.id.totalpathlength);
         totalPathLength.setText("Total Path Length: "+tpl);
         shortestPathLength=findViewById(R.id.shortestpathlength);
