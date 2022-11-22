@@ -2,6 +2,7 @@ package edu.wm.cs.cs301.RachelZheng;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -19,6 +20,7 @@ import java.util.TimerTask;
 
 public class GeneratingActivity extends AppCompatActivity {
 
+    static final String MAZE_DRIVER="edu.wm.cs.cs301.RachelZheng.MAZE_DRIVER";
     RadioGroup radioGroupForDriver;
     RadioGroup radioGroupForRobotConfig;
     RadioButton radioButtonDriver;
@@ -30,7 +32,6 @@ public class GeneratingActivity extends AppCompatActivity {
     private volatile boolean threadStopped=false;
     Thread mazeThread;
     TextView progress;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -64,7 +65,7 @@ public class GeneratingActivity extends AppCompatActivity {
         public void run() {
             Log.v("GeneratingActivity", "Background thread is starting");
             try {
-                Thread.sleep(105000);
+                Thread.sleep(100000);
                 threadStopped=true;
                 Handler threadHandler = new Handler(Looper.getMainLooper());
                 threadHandler.post(new Runnable() {
@@ -74,12 +75,19 @@ public class GeneratingActivity extends AppCompatActivity {
                         progress.setText("100%");
                         if (driver!=null){
                             if(driver.equals("Manual")){
-                                
+                                switchToPlayManually();
                             }
-                                
+                            else{
+                                if(robotConfiguration!=null)
+                                    switchToPlayAnimation();
+                                else{
+                                    Toast.makeText(getApplicationContext(), "You must select a robot configuration option to continue!", Toast.LENGTH_LONG).show();
+                                }
+                            }
                         }
-                        switchtoPlayManually();
-                        switchtoPlayAnimation();
+                        else{
+                            Toast.makeText(getApplicationContext(), "You must select a driver and robot configuration option to continue!", Toast.LENGTH_LONG).show();
+                        };
                     }
                 });
             } catch (InterruptedException e) {
@@ -90,10 +98,16 @@ public class GeneratingActivity extends AppCompatActivity {
         }
     }
 
-    private void switchtoPlayAnimation() {
+    private void switchToPlayAnimation() {
+        Intent intent=new Intent(this, PlayAnimationActivity.class);
+        intent.putExtra(MAZE_DRIVER, driver);
+        startActivity(intent);
     }
 
-    private void switchtoPlayManually() {
+    private void switchToPlayManually() {
+        Intent intent=new Intent(this, PlayManuallyActivity.class);
+        intent.putExtra(MAZE_DRIVER, driver);
+        startActivity(intent);
     }
 
     private void updateProgress() throws InterruptedException {
@@ -126,7 +140,19 @@ public class GeneratingActivity extends AppCompatActivity {
         driver= (String) radioButtonDriver.getText();
         Toast.makeText(this, "Driver: "+driver, Toast.LENGTH_LONG).show();
         Log.v("GeneratingActivity", "Driver: "+driver);
+        if(progressBar.getProgress()==100) {
+            if (driver.equals("Manual"))
+                switchToPlayManually();
+            else if (robotConfiguration != null) {
+                switchToPlayAnimation();
+            }
+        }
+        else{
+            Toast.makeText(getApplicationContext(), "Please wait for maze to finish building", Toast.LENGTH_LONG).show();
+            }
+
     }
+
 
     public void clickRobotConfigButton(View view) {
         int radioId=radioGroupForRobotConfig.getCheckedRadioButtonId();
@@ -134,6 +160,16 @@ public class GeneratingActivity extends AppCompatActivity {
         robotConfiguration= (String) radioButtonRobotConfig.getText();
         Toast.makeText(this, "Robot Sensor State: "+robotConfiguration, Toast.LENGTH_LONG).show();
         Log.v("GeneratingActivity", "Robot Sensor State: "+robotConfiguration);
+        if(progressBar.getProgress()==100) {
+            if (driver.equals("Manual"))
+                switchToPlayManually();
+            else  {
+                switchToPlayAnimation();
+            }
+        }
+        else{
+            Toast.makeText(getApplicationContext(), "Please wait for maze to finish building", Toast.LENGTH_LONG).show();
+        }
 
 
     }
