@@ -28,8 +28,8 @@ public class LosingActivity extends AppCompatActivity {
         Intent intent=getIntent();
         String tpl=intent.getStringExtra(TOTAL_PATH_LENGTH);
         String spl=intent.getStringExtra(SHORTEST_PATH_LENGTH);
-        String ec= intent.getStringExtra(ENERGY_CONSUMPTION);
-        reasonForLoss="battery";
+        String ec=intent.getStringExtra(ENERGY_CONSUMPTION);
+        reasonForLoss="crash";
 
         //show total path length, shortest path length, and energy consumption on screen
         totalPathLength=findViewById(R.id.totalpathlength);
@@ -38,13 +38,13 @@ public class LosingActivity extends AppCompatActivity {
         shortestPathLength.setText("Shortest Path Length: "+spl);
         energyConsumption=findViewById(R.id.energyconsumed);
         energyConsumption.setText("Total Energy Consumption: "+ec);
-//        if (reasonForLoss.equals("crash")){
-//            imageView=findViewById(R.id.losingImage);
-//            imageView.setVisibility(View.VISIBLE);
-//        }
-//        else{
-//            imageView=findViewById(R.id.losingImage2);
-//            imageView.setVisibility(View.VISIBLE);
-//        }
+        if (reasonForLoss.equals("crash")){
+            imageView=findViewById(R.id.losingImage);
+            imageView.setVisibility(View.VISIBLE);
+        }
+        else{
+            imageView=findViewById(R.id.losingImage2);
+            imageView.setVisibility(View.VISIBLE);
+        }
     }
 }

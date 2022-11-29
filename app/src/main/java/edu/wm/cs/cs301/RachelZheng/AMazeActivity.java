@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -13,7 +14,6 @@ import android.widget.Button;
 import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import java.util.Random;
 
@@ -22,8 +22,9 @@ public class AMazeActivity extends AppCompatActivity implements AdapterView.OnIt
     static final String MAZE_SIZE="edu.wm.cs.cs301.RachelZheng.MAZE_SIZE";
     static final String MAZE_ALGORITHM="edu.wm.cs.cs301.RachelZheng.MAZE_ALGORITHM";
     static final String MAZE_ROOMS="edu.wm.cs.cs301.RachelZheng.MAZE_ROOMS";
-    static final String SHARED_PREFS="sharedPrefs";
     static final String SEED = "edu.wm.cs.cs301.RachelZheng.SEED" ;
+
+    static final String SHARED_PREFS="sharedPrefs";
 
     SeekBar seekBar; //seekbar for choosing maze size
     TextView progressNum; //text displaying the chosen maze size
@@ -72,7 +73,6 @@ public class AMazeActivity extends AppCompatActivity implements AdapterView.OnIt
                 //store maze size in variable to be used later in building maze
                 mazeSize=seekBar.getProgress();
                 Log.v("AMazeActivity", "Maze Size:" + seekBar.getProgress());
-                Toast.makeText(getApplicationContext(), "Level: "+ mazeSize, Toast.LENGTH_LONG).show();
             }
         });
 
@@ -81,7 +81,6 @@ public class AMazeActivity extends AppCompatActivity implements AdapterView.OnIt
         ArrayAdapter ad = new ArrayAdapter (this, android.R.layout.simple_spinner_item, algorithmList);
         ad.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         algorithmSpinner.setAdapter(ad);
-
 
         roomSpinner = findViewById(R.id.spinner2);
         roomSpinner.setOnItemSelectedListener(this);
@@ -122,7 +121,6 @@ public class AMazeActivity extends AppCompatActivity implements AdapterView.OnIt
         mazeAlgorithm=sp.getString("oldMazeAlgorithm", "");
         rooms=sp.getBoolean("oldRooms", true);
         seed=sp.getInt("oldSeed", 0);
-
     }
 
     /**
@@ -164,7 +162,6 @@ public class AMazeActivity extends AppCompatActivity implements AdapterView.OnIt
 
         mazeAlgorithm= (String) algorithmSpinner.getSelectedItem();
         rooms = roomSpinner.getSelectedItem().equals("Yes");
-        Toast.makeText(this,"MazeAlgorithm: " + mazeAlgorithm+ "\n"+" Rooms: "+rooms, Toast.LENGTH_LONG).show();
         Log.v("AMazeActivity", "MazeAlgorithm: " + mazeAlgorithm);
         Log.v("AMazeActivity", "Rooms: " + rooms);
 

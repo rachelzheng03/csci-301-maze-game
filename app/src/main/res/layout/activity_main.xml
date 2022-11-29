@@ -29,7 +29,7 @@
         android:fontFamily="monospace"
         android:text="@string/welcome"
         android:textAlignment="center"
-        android:textColor="#800000"
+        android:textColor="@color/dark_red"
         android:textSize="48sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
@@ -41,9 +41,9 @@
         android:id="@+id/linearLayout"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginLeft="10dp"
-        android:layout_marginTop="60dp"
-        android:layout_marginRight="10dp"
+        android:layout_marginLeft="15dp"
+        android:layout_marginTop="55dp"
+        android:layout_marginRight="15dp"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="@+id/ghostBride"
         app:layout_constraintEnd_toEndOf="parent"
@@ -58,7 +58,7 @@
             android:layout_height="wrap_content"
             android:text="@string/mazeSize"
             android:textAlignment="textStart"
-            android:textColor="#800000"
+            android:textColor="@color/dark_red"
             android:textSize="25sp"
             android:textStyle="bold"
             app:layout_constraintTop_toTopOf="@+id/linearLayout"
@@ -73,10 +73,8 @@
             android:max="9"
             android:min="0"
             android:minHeight="10dp"
-            android:progressBackgroundTint="#D68F8F"
-            android:progressTint="#800000"
-            android:scaleY="2"
-            android:thumbTint="#C3C3C3"
+            android:progressDrawable="@drawable/seek_bar"
+            android:thumb="@drawable/seek_thumb"
             app:layout_constraintTop_toBottomOf="@id/mazeSize" />
 
         <TextView
@@ -94,7 +92,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/mazeAlgorithm"
-            android:textColor="#800000"
+            android:textColor="@color/dark_red"
             android:textSize="25sp"
             android:textStyle="bold" />
 
@@ -110,10 +108,9 @@
             android:id="@+id/roomOption"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="#FFFFFF"
-            android:paddingTop="50dp"
+            android:paddingTop="45dp"
             android:text="Rooms?"
-            android:textColor="#800000"
+            android:textColor="@color/dark_red"
             android:textSize="25sp"
             android:textStyle="bold" />
 
@@ -132,8 +129,10 @@
         android:id="@+id/button3"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="88dp"
+        android:layout_marginBottom="90dp"
+        android:backgroundTint="@color/dark_red"
         android:text="@string/revisit"
+        android:textColor="#9C9292"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/button4"
         app:layout_constraintHorizontal_bias="0.154"
@@ -145,7 +144,9 @@
         android:layout_height="wrap_content"
         android:layout_marginEnd="28dp"
         android:layout_marginBottom="88dp"
+        android:backgroundTint="#590101"
         android:text="@string/explore"
+        android:textColor="#9C9292"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

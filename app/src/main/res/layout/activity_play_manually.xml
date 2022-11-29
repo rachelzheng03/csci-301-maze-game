@@ -63,13 +63,16 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/toggleSolution" />
 
-    <View
-        android:id="@+id/view"
+    <edu.wm.cs.cs301.RachelZheng.CustomView
+        android:id="@+id/mapView"
         android:layout_width="334dp"
         android:layout_height="286dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/showMap" />
+        app:layout_constraintTop_toBottomOf="@+id/showMap"
+        app:layout_constraintBottom_toTopOf="@id/relativeLayout"/>
+
+
 
     <RelativeLayout
         android:id="@+id/relativeLayout"
@@ -78,10 +81,9 @@
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/mapView"
         app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/view"
-        app:layout_constraintVertical_bias="0.0">
+        app:layout_constraintStart_toStartOf="parent">
 
         <Button
             android:id="@+id/jumpButton"
@@ -96,8 +98,8 @@
             android:layout_marginEnd="115dp"
             android:layout_marginBottom="80dp"
             android:gravity="center"
-            android:text="@string/jump"
             android:onClick="clickJump"
+            android:text="@string/jump"
             tools:layout_editor_absoluteX="120dp"
             tools:layout_editor_absoluteY="484dp" />
 
@@ -111,9 +113,9 @@
             android:layout_marginTop="81dp"
             android:layout_marginEnd="52dp"
             android:layout_marginBottom="81dp"
+            android:onClick="clickRight"
             android:rotation="270"
             app:srcCompat="@drawable/dropdown_arrow"
-            android:onClick="clickRight"
             tools:layout_editor_absoluteX="208dp"
             tools:layout_editor_absoluteY="473dp" />
 
@@ -127,8 +129,8 @@
             android:layout_marginStart="125dp"
             android:layout_marginTop="27dp"
             android:layout_marginEnd="125dp"
-            android:rotation="180"
             android:onClick="clickUp"
+            android:rotation="180"
             app:srcCompat="@drawable/dropdown_arrow"
             tools:layout_editor_absoluteX="132dp" />
 
@@ -144,8 +146,8 @@
             android:layout_marginBottom="80dp"
             android:adjustViewBounds="false"
             android:cropToPadding="false"
-            android:rotation="90"
             android:onClick="clickLeft"
+            android:rotation="90"
             app:layout_constraintEnd_toStartOf="@+id/imageButtonRight"
             app:srcCompat="@drawable/dropdown_arrow"
             tools:layout_editor_absoluteY="478dp" />
@@ -184,11 +186,11 @@
         android:id="@+id/imageButton6"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
         android:layout_marginEnd="52dp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/view"
-        app:srcCompat="@drawable/zoomin" />
+        app:layout_constraintTop_toBottomOf="@+id/mapView"
+        app:srcCompat="@drawable/zoomin"
+        tools:layout_editor_absoluteY="410dp" />
 
     <Button
         android:id="@+id/shortcut"
@@ -200,6 +202,5 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/relativeLayout" />
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>
