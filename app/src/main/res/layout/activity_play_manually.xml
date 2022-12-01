@@ -63,16 +63,14 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/toggleSolution" />
 
-    <edu.wm.cs.cs301.RachelZheng.CustomView
+    <edu.wm.cs.cs301.RachelZheng.MazePanel
         android:id="@+id/mapView"
-        android:layout_width="334dp"
-        android:layout_height="286dp"
+        android:layout_width="330dp"
+        android:layout_height="330dp"
+        app:layout_constraintBottom_toTopOf="@id/relativeLayout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/showMap"
-        app:layout_constraintBottom_toTopOf="@id/relativeLayout"/>
-
-
+        app:layout_constraintTop_toBottomOf="@+id/showMap" />
 
     <RelativeLayout
         android:id="@+id/relativeLayout"

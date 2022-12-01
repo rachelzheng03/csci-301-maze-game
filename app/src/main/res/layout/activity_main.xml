@@ -82,7 +82,7 @@
             android:layout_width="381dp"
             android:layout_height="wrap_content"
             android:textAlignment="textEnd"
-            android:textColor="#800000"
+            android:textColor="@color/red"
             android:textSize="20sp"
             android:textStyle="bold"
             android:visibility="visible" />
@@ -130,7 +130,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="90dp"
-        android:backgroundTint="@color/dark_red"
+        android:backgroundTint="#590101"
         android:text="@string/revisit"
         android:textColor="#9C9292"
         app:layout_constraintBottom_toBottomOf="parent"
