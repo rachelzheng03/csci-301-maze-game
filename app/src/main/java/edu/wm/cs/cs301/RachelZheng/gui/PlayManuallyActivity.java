@@ -1,4 +1,4 @@
-package edu.wm.cs.cs301.RachelZheng;
+package edu.wm.cs.cs301.RachelZheng.gui;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -6,6 +6,12 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+
+import edu.wm.cs.cs301.RachelZheng.MazePanel;
+import edu.wm.cs.cs301.RachelZheng.R;
+import edu.wm.cs.cs301.RachelZheng.generation.CardinalDirection;
+import edu.wm.cs.cs301.RachelZheng.generation.Floorplan;
+import edu.wm.cs.cs301.RachelZheng.generation.Maze;
 
 public class PlayManuallyActivity extends AppCompatActivity {
 
@@ -15,6 +21,65 @@ public class PlayManuallyActivity extends AppCompatActivity {
     int totalPathLength;
     int shortestPathLength;
     int energyConsumption;
+
+    /**
+     * The first person view determines what is seen on the screen with a first person perspective.
+     * This includes the background of two rectangles that cover the whole area.
+     * Drawing polygons for walls is the main contribution.
+     */
+    //private FirstPersonView firstPersonView;
+
+    /**
+     * The view determines what is seen on the screen for a top view.
+     * Drawing the maze from above as a lines for walls, the current position and direction,
+     * and the solution as a yellow line is the man contribution.
+     * The map is drawn on top of the first person view.
+     */
+    //private Map mapView;
+
+    /**
+     * The compass rose provides additional guidance on the current direction
+     * and visualizes it with a compass rose. It draws on top of the
+     * first person view. As map and compass rose compete for space on the
+     * screen, one can show at most one of the two at any point in time.
+     */
+    //private CompassRose cr;
+
+    /**
+     * The panel is the capability to draw on the screen.
+     */
+    private MazePanel panel;
+
+    /**
+     * Maze holds the main information on where walls are.
+     */
+    Maze maze ;
+
+    private boolean showMaze;           // toggle switch to show overall maze on screen
+    private boolean showSolution;       // toggle switch to show solution in overall maze on screen
+    private boolean mapMode; // true: display map of maze, false: do not display map of maze
+    // mapMode is toggled by user keyboard input, causes a call to drawMap during play mode
+
+    // current position and direction with regard to MazeConfiguration
+    int px, py ; // current position on maze grid (x,y)
+    CardinalDirection cd;
+
+
+    Floorplan seenCells; // a matrix with cells to memorize which cells are visible from the current point of view
+    // the FirstPersonView obtains this information and the Map uses it for highlighting currently visible walls on the map
+
+    // debug stuff
+    //private boolean deepdebug = false;
+    //private boolean allVisible = false;
+    //private boolean newGame = false;
+
+    /**
+     * Started is used to enforce ordering constraint on method calls.
+     * start() must be called before keyDown()
+     * to make sure control variable has been set.
+     * initial setting: false, start sets it to true.
+     */
+    boolean started;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

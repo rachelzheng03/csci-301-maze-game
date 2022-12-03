@@ -1,10 +1,12 @@
-package edu.wm.cs.cs301.RachelZheng;
+package edu.wm.cs.cs301.RachelZheng.gui;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+
+import edu.wm.cs.cs301.RachelZheng.R;
 
 public class PlayAnimationActivity extends AppCompatActivity {
     static final String TOTAL_PATH_LENGTH = "edu.wm.cs.cs301.RachelZheng.TOTAL_PATH_LENGTH";
