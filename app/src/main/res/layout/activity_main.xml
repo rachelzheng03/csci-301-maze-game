@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".AMazeActivity">
+    tools:context=".gui.AMazeActivity">
 
     <ImageView
         android:id="@+id/ghostBride"
@@ -42,7 +42,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginLeft="15dp"
-        android:layout_marginTop="55dp"
+        android:layout_marginTop="50dp"
         android:layout_marginRight="15dp"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="@+id/ghostBride"
@@ -79,8 +79,9 @@
 
         <TextView
             android:id="@+id/showProgress"
-            android:layout_width="381dp"
+            android:layout_width="375dp"
             android:layout_height="wrap_content"
+            android:text="Level: 0"
             android:textAlignment="textEnd"
             android:textColor="@color/red"
             android:textSize="20sp"

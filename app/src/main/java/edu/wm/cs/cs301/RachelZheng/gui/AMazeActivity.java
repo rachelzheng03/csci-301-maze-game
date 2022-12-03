@@ -1,10 +1,9 @@
-package edu.wm.cs.cs301.RachelZheng;
+package edu.wm.cs.cs301.RachelZheng.gui;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Typeface;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -16,6 +15,8 @@ import android.widget.Spinner;
 import android.widget.TextView;
 
 import java.util.Random;
+
+import edu.wm.cs.cs301.RachelZheng.R;
 
 public class AMazeActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
     //variables names for passing with intent
