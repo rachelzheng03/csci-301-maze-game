@@ -1,4 +1,4 @@
-package edu.wm.cs.cs301.RachelZheng;
+package edu.wm.cs.cs301.RachelZheng.gui;
 
 /**
  * Provides an adapter for a graphics object for the first person view

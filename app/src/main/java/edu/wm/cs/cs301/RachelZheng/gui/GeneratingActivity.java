@@ -31,7 +31,6 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
 
     static final String MAZE_DRIVER="edu.wm.cs.cs301.RachelZheng.MAZE_DRIVER";
     static final String SENSOR_STATE="edu.wm.cs.cs301.RachelZheng.SENSOR_STATE";
-
     RadioGroup radioGroupForDriver;
     RadioGroup radioGroupForRobotConfig;
     RadioButton radioButtonDriver;
@@ -39,7 +38,6 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
     ProgressBar progressBar;
     String driver;
     String robotConfiguration;
-    private volatile boolean threadStopped=false;
     TextView progressText;
 
     /**
@@ -49,8 +47,6 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
      */
     private String filename;
 
-    //order for the maze to be built
-    private DefaultOrder mazeOrder;
 
     // The factory is used to calculate a new maze configuration
     // The maze is computed in a separate thread which makes
@@ -73,7 +69,7 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
     private int seed;
 
     private int progress; //provide info about progress (completion of maze generation)
-    private Maze maze;
+    private static Maze maze;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -299,6 +295,8 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
         return seed;
     }
 
+    public static Maze getMaze(){return maze;}
+
     /**
      * The deliver method is the call back method for the background
      * thread operated in the maze factory to deliver the ordered
@@ -380,6 +378,33 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
     private int getProgress() {
         Log.v("GeneratingActivity", "current progress: "+progress);
         return progress;
+    }
+
+    static class Singleton {
+        // Static variable reference of single_instance
+        // of type Singleton
+        private static Singleton single_instance = null;
+
+        //maze built by the maze factry
+        public Maze maze;
+
+        // Constructor
+        // Here we will be creating private constructor
+        // restricted to this class itself
+        private Singleton()
+        {
+            maze = getMaze();
+        }
+
+        // Static method
+        // Static method to create instance of Singleton class
+        public static Singleton getInstance()
+        {
+            if (single_instance == null)
+                single_instance = new Singleton();
+
+            return single_instance;
+        }
     }
 
 }

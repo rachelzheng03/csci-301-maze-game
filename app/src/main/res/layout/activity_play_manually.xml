@@ -63,7 +63,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/toggleSolution" />
 
-    <edu.wm.cs.cs301.RachelZheng.MazePanel
+    <edu.wm.cs.cs301.RachelZheng.gui.MazePanel
         android:id="@+id/mapView"
         android:layout_width="330dp"
         android:layout_height="330dp"

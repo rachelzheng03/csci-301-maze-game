@@ -1,4 +1,4 @@
-package edu.wm.cs.cs301.RachelZheng;
+package edu.wm.cs.cs301.RachelZheng.gui;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -7,14 +7,13 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.drawable.shapes.OvalShape;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.View;
 
 import androidx.annotation.Nullable;
 
-public class MazePanel extends View implements P7PanelF22  {
+public class MazePanel extends View implements P7PanelF22 {
 
     private Bitmap bitmap;
     private Canvas internalCanvas; //"the notepad" - canvas that keeps track of the changes until client class is ready to commit
@@ -39,7 +38,6 @@ public class MazePanel extends View implements P7PanelF22  {
     protected void onDraw(Canvas canvas) {
         Log.v("mazepanel", "width="+String.valueOf(getWidth()));
         Log.v("mazepanel", "height="+String.valueOf(getHeight()));
-        addBackground(56);
         assert(canvas!=null);
         canvas.drawBitmap(bitmap, 0, 0, paint);
 
