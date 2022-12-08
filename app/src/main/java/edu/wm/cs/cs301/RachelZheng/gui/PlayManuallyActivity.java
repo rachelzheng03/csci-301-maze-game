@@ -6,22 +6,27 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.TextView;
 
-import java.util.Map;
 
 import edu.wm.cs.cs301.RachelZheng.R;
 import edu.wm.cs.cs301.RachelZheng.generation.CardinalDirection;
 import edu.wm.cs.cs301.RachelZheng.generation.Floorplan;
 import edu.wm.cs.cs301.RachelZheng.generation.Maze;
+import edu.wm.cs.cs301.RachelZheng.gui.Map;
 
 public class PlayManuallyActivity extends AppCompatActivity {
 
     static final String TOTAL_PATH_LENGTH = "edu.wm.cs.cs301.RachelZheng.TOTAL_PATH_LENGTH";
     static final String SHORTEST_PATH_LENGTH = "edu.wm.cs.cs301.RachelZheng.SHORTEST_PATH_LENGTH" ;
     static final String ENERGY_CONSUMPTION = "edu.wm.cs.cs301.RachelZheng.ENERGY_CONSUMPTION";
+    static final String REASON_FOR_LOSS="edu.wm.cs.cs301.RachelZheng.REASON_FOR_LOSS";
     int totalPathLength;
     int shortestPathLength;
     int energyConsumption;
+    private int battery;
+    private TextView remainingBattery;
+
 
     /**
      * The first person view determines what is seen on the screen with a first person perspective.
@@ -44,7 +49,7 @@ public class PlayManuallyActivity extends AppCompatActivity {
      * first person view. As map and compass rose compete for space on the
      * screen, one can show at most one of the two at any point in time.
      */
-    //private CompassRose cr;
+    private CompassRose cr;
 
     /**
      * The panel is the capability to draw on the screen.
@@ -87,9 +92,14 @@ public class PlayManuallyActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_play_manually);
 
+        totalPathLength=0;
+        energyConsumption=0;
+        battery=3500;
         GeneratingActivity.Singleton mazeSingleton= GeneratingActivity.Singleton.getInstance();
         setMaze(mazeSingleton.maze);
         start((MazePanel) findViewById(R.id.mapView));
+        remainingBattery=findViewById(R.id.remainingBattery);
+        shortestPathLength=maze.getDistanceToExit(maze.getStartingPosition()[0], maze.getStartingPosition()[1]);
     }
 
     /**
@@ -101,17 +111,10 @@ public class PlayManuallyActivity extends AppCompatActivity {
     }
 
     /**
-     * switch to winning state when shortcut button is pressed
-     * @param view
-     */
-    public void clickShortcut(View view) {
-        switchToWinning();
-    }
-
-    /**
      * switch to winning state and pass along info for total path length, shortest path length, and energy consumption
      */
     private void switchToWinning() {
+        setEnergyConsumption();
         Intent intent=new Intent(this, WinningActivity.class);
         intent.putExtra(TOTAL_PATH_LENGTH, totalPathLength);
         intent.putExtra(SHORTEST_PATH_LENGTH, shortestPathLength);
@@ -122,12 +125,21 @@ public class PlayManuallyActivity extends AppCompatActivity {
     /**
      * switch to losing state and pass along info for total path length, shortest path length, and energy consumption
      */
-    private void switchToLosing(){
+    private void switchToLosing(String reasonForLoss){
+        setEnergyConsumption();
         Intent intent=new Intent(this, LosingActivity.class);
         intent.putExtra(TOTAL_PATH_LENGTH, totalPathLength);
         intent.putExtra(SHORTEST_PATH_LENGTH, shortestPathLength);
         intent.putExtra(ENERGY_CONSUMPTION, energyConsumption);
+        intent.putExtra(REASON_FOR_LOSS, reasonForLoss);
         startActivity(intent);
+    }
+
+    /**
+     * calculate and set the energyConsumption
+     */
+    private void setEnergyConsumption() {
+        energyConsumption=3500-battery;
     }
 
     /**
@@ -135,7 +147,7 @@ public class PlayManuallyActivity extends AppCompatActivity {
      * @param view
      */
     public void clickJump(View view) {
-        Log.v("PlayManually", "jump was clicked");
+        handleUserInput(Constants.UserInput.JUMP);
     }
 
     /**
@@ -143,7 +155,7 @@ public class PlayManuallyActivity extends AppCompatActivity {
      * @param view
      */
     public void clickRight(View view) {
-        Log.v("PlayManually", "right was clicked");
+        handleUserInput(Constants.UserInput.RIGHT);
     }
 
     /**
@@ -151,7 +163,7 @@ public class PlayManuallyActivity extends AppCompatActivity {
      * @param view
      */
     public void clickUp(View view) {
-        Log.v("PlayManually", "up was clicked");
+        handleUserInput(Constants.UserInput.UP);
     }
 
     /**
@@ -159,15 +171,47 @@ public class PlayManuallyActivity extends AppCompatActivity {
      * @param view
      */
     public void clickLeft(View view) {
-        Log.v("PlayManually", "left was clicked");
+        handleUserInput(Constants.UserInput.LEFT);
     }
 
     /**
-     * move backward when down button is clicked. For P6, since there is no maze yet, it just sends a message to logcat
+     * show the currently visible walls when "Show Walls" is toggled on
      * @param view
      */
-    public void clickDown(View view) {
-        Log.v("PlayManually", "down was clicked");
+    public void clickShowWalls(View view) {
+        handleUserInput(Constants.UserInput.TOGGLELOCALMAP);
+    }
+
+    /**
+     * show the entire maze from above when "Show Full Maze" is toggled on
+     * @param view
+     */
+    public void clickShowMap(View view){
+        handleUserInput(Constants.UserInput.TOGGLEFULLMAP);
+    }
+
+    /**
+     * show the solution when "Show Solution" is toggled on
+     * @param view
+     */
+    public void clickShowSolution(View view){
+        handleUserInput(Constants.UserInput.TOGGLESOLUTION);
+    }
+
+    /**
+     * zoom in on the maze map when zoom in button is clicked
+     * @param view
+     */
+    public void clickZoomIn(View view){
+        handleUserInput(Constants.UserInput.ZOOMIN);
+    }
+
+    /**
+     * zoom out on the maze map when zoom out button is clicked
+     * @param view
+     */
+    public void clickZoomOut(View view){
+        handleUserInput(Constants.UserInput.ZOOMOUT);
     }
 
     /**
@@ -211,15 +255,14 @@ public class PlayManuallyActivity extends AppCompatActivity {
      * for this state.
      */
     protected void startDrawer() {
-        //cr = new CompassRose();
-        //cr.setPositionAndSize(Constants.VIEW_WIDTH/2,
-                //(int)(0.1*Constants.VIEW_HEIGHT),35);
+        cr = new CompassRose();
+        cr.setPositionAndSize(Constants.VIEW_WIDTH/2,
+                (int)(0.1*Constants.VIEW_HEIGHT),35);
 
         firstPersonView = new FirstPersonView(Constants.VIEW_WIDTH,
                 Constants.VIEW_HEIGHT, Constants.MAP_UNIT,
                 Constants.STEP_SIZE, seenCells, maze.getRootnode()) ;
-
-        //mapView = new Map(seenCells, 15, maze) ;
+        mapView=new Map(seenCells, 15, maze);
         // draw the initial screen for this state
         draw(cd.angle(), 0);
     }
@@ -236,102 +279,121 @@ public class PlayManuallyActivity extends AppCompatActivity {
     }
 
 
+    /**
+     * The method provides an appropriate response to user keyboard input.
+     * The control calls this method to communicate input and delegate its handling.
+     * @param userInput provides the feature the user selected
+     * @return false if not started yet otherwise true
+     */
+    public boolean handleUserInput(Constants.UserInput userInput) {
+        // user input too early, not sure how this could happen
+        if (!started) {
+            Log.v("PlayManually","Premature keyboard input:" + userInput);
+            return false;
+        }
 
+        // react to input for directions and interrupt signal (ESCAPE key)
+        // react to input for displaying a map of the current path or of the overall maze (on/off toggle switch)
+        // react to input to display solution (on/off toggle switch)
+        // react to input to increase/reduce map scale
+        switch (userInput) {
+            case START: // misplaced, do nothing
+                break;
+            case UP: // move forward
+                Log.v("PlayManually","Move 1 step forward");
+                walk(1);
+                //subtract energy needed for walk
+                battery-=6;
+                //increment path length by 1
+                totalPathLength+=1;
+                //check if robot has ran out of battery
+                if (battery<=0)
+                    switchToLosing("battery");
+                //update battery displayed on screen
+                updateBatteryText(battery);
+                // check termination, did we leave the maze?
+                if (isOutside(px,py)) {
+                    // TODO: provide actual path length
+                    switchToWinning();
+                }
+                break;
+            case LEFT: // turn left
+                Log.v("PlayManually","Turn left");
+                rotate(1);
+                //subtract energy needed for rotate
+                battery-=3;
+                //check if robot has ran out of battery
+                if (battery<=0)
+                    switchToLosing("battery");
+                //update battery displayed on screen
+                updateBatteryText(battery);
+                break;
+            case RIGHT: // turn right
+                Log.v("PlayManually","Turn right");
+                rotate(-1);
+                //subtract energy needed for rotate
+                battery-=3;
+                //check if robot has ran out of battery
+                if (battery<=0)
+                    switchToLosing("battery");
+                //update battery displayed on screen
+                updateBatteryText(battery);
+                break;
+            case RETURNTOTITLE: // escape to title screen
+                //switchToTitle();
+                break;
+            case JUMP: // make a step forward even through a wall
+                Log.v("PlayManually","Jump 1 step forward");
+                // go to position if within maze
+                int[] tmpDxDy = cd.getDxDyDirection();
+                if (maze.isValidPosition(px + tmpDxDy[0], py + tmpDxDy[1])) {
+                    setCurrentPosition(px + tmpDxDy[0], py + tmpDxDy[1]) ;
+                    draw(cd.angle(), 0) ;
+                }
+                //subtract energy needed for jump
+                battery-=40;
+                //increment path length by 1
+                totalPathLength+=1;
+                //check if robot is out of battery and switch to losing activity if no more battery
+                if (battery<=0)
+                    switchToLosing("battery");
+                break;
+            case TOGGLELOCALMAP: // show local information: current position and visible walls
+                // precondition for showMaze and showSolution to be effective
+                // acts as a toggle switch
+                mapMode = !mapMode;
+                draw(cd.angle(), 0) ;
+                break;
+            case TOGGLEFULLMAP: // show the whole maze
+                // acts as a toggle switch
+                showMaze = !showMaze;
+                draw(cd.angle(), 0) ;
+                break;
+            case TOGGLESOLUTION: // show the solution as a yellow line towards the exit
+                // acts as a toggle switch
+                showSolution = !showSolution;
+                draw(cd.angle(), 0) ;
+                break;
+            case ZOOMIN: // zoom into map
+                mapView.incrementMapScale();
+                draw(cd.angle(), 0) ;
+                break ;
+            case ZOOMOUT: // zoom out of map
+                mapView.decrementMapScale();
+                draw(cd.angle(), 0) ;
+                break ;
+        } // end of internal switch statement for playing state
+        return true;
+    }
 
+    /**
+     * Update the remaining battery on UI
+     * @param battery
+     */
+    private void updateBatteryText(int battery) {
+        remainingBattery.setText("REMAINING BATTERY: "+battery);
+    }
 
-//    /**
-//     * The method provides an appropriate response to user keyboard input.
-//     * The control calls this method to communicate input and delegate its handling.
-//     * Method requires {@link #start(Control, MazePanel) start} to be
-//     * called before.
-//     * @param userInput provides the feature the user selected
-//     * @param value is not used in this state, exists only for consistency across State classes
-//     * @return false if not started yet otherwise true
-//     */
-//    public boolean handleUserInput(UserInput userInput, int value) {
-//        // user input too early, not sure how this could happen
-//        if (!started) {
-//            LOGGER.info("Premature keyboard input:" + userInput + "with value " + value + ", ignored for mitigation");
-//            return false;
-//        }
-//
-//        // react to input for directions and interrupt signal (ESCAPE key)
-//        // react to input for displaying a map of the current path or of the overall maze (on/off toggle switch)
-//        // react to input to display solution (on/off toggle switch)
-//        // react to input to increase/reduce map scale
-//        switch (userInput) {
-//            case START: // misplaced, do nothing
-//                break;
-//            case UP: // move forward
-//                LOGGER.fine("Move 1 step forward");
-//                walk(1);
-//                // check termination, did we leave the maze?
-//                if (isOutside(px,py)) {
-//                    // TODO: provide actual path length
-//                    if(control.getDriver()!=null) {
-//                        switchFromPlayingToWinning(control.getDriver().getPathLength(), true);
-//                    }
-//                    else {
-//                        switchFromPlayingToWinning(0, true);
-//                    }
-//                }
-//                break;
-//            case LEFT: // turn left
-//                LOGGER.fine("Turn left");
-//                rotate(1);
-//                break;
-//            case RIGHT: // turn right
-//                LOGGER.fine("Turn right");
-//                rotate(-1);
-//                break;
-//            case DOWN: // move backward
-//                LOGGER.fine("Move 1 step backward");
-//                walk(-1);
-//                // check termination, did we leave the maze?
-//                if (isOutside(px,py)) {
-//                    // TODO: provide actual path length
-//                    switchFromPlayingToWinning(0, true);
-//                }
-//                break;
-//            case RETURNTOTITLE: // escape to title screen
-//                switchToTitle();
-//                break;
-//            case JUMP: // make a step forward even through a wall
-//                LOGGER.fine("Jump 1 step forward");
-//                // go to position if within maze
-//                int[] tmpDxDy = cd.getDxDyDirection();
-//                if (maze.isValidPosition(px + tmpDxDy[0], py + tmpDxDy[1])) {
-//                    setCurrentPosition(px + tmpDxDy[0], py + tmpDxDy[1]) ;
-//                    draw(cd.angle(), 0) ;
-//                }
-//                break;
-//            case TOGGLELOCALMAP: // show local information: current position and visible walls
-//                // precondition for showMaze and showSolution to be effective
-//                // acts as a toggle switch
-//                mapMode = !mapMode;
-//                draw(cd.angle(), 0) ;
-//                break;
-//            case TOGGLEFULLMAP: // show the whole maze
-//                // acts as a toggle switch
-//                showMaze = !showMaze;
-//                draw(cd.angle(), 0) ;
-//                break;
-//            case TOGGLESOLUTION: // show the solution as a yellow line towards the exit
-//                // acts as a toggle switch
-//                showSolution = !showSolution;
-//                draw(cd.angle(), 0) ;
-//                break;
-//            case ZOOMIN: // zoom into map
-//                mapView.incrementMapScale();
-//                draw(cd.angle(), 0) ;
-//                break ;
-//            case ZOOMOUT: // zoom out of map
-//                mapView.decrementMapScale();
-//                draw(cd.angle(), 0) ;
-//                break ;
-//        } // end of internal switch statement for playing state
-//        return true;
-//    }
     /**
      * Draws the current content on panel to show it on screen.
      * @param angle the current viewing angle, east == 0 degrees, south == 90, west == 180, north == 270
@@ -347,11 +409,11 @@ public class PlayManuallyActivity extends AppCompatActivity {
         // draw the first person view and the map view if wanted
         firstPersonView.draw(panel, px, py, walkStep, angle,
                 maze.getPercentageForDistanceToExit(px, py)) ;
-//        if (isInMapMode()) {
-//            mapView.draw(panel, px, py, angle, walkStep,
-//                    isInShowMazeMode(),isInShowSolutionMode()) ;
-//        }
-        // update the screen with the buffer graphics
+        if (isInMapMode()) {
+            mapView.draw(panel, px, py, angle, walkStep,
+                    isInShowMazeMode(),isInShowSolutionMode()) ;
+        }
+        // update the UI screen
         panel.commit();
     }
 
@@ -447,7 +509,8 @@ public class PlayManuallyActivity extends AppCompatActivity {
         // because choice of direction values are more limited.
         cd = CardinalDirection.getDirection(angle);
         logPosition(); // debugging
-        //drawHintIfNecessary();
+        drawHintIfNecessary();
+
     }
 
     /**
@@ -473,7 +536,7 @@ public class PlayManuallyActivity extends AppCompatActivity {
         int[] tmpDxDy = cd.getDxDyDirection();
         setCurrentPosition(px + dir*tmpDxDy[0], py + dir*tmpDxDy[1]) ;
         logPosition(); // debugging
-        //drawHintIfNecessary();
+        drawHintIfNecessary();
     }
 
     /**
@@ -485,41 +548,42 @@ public class PlayManuallyActivity extends AppCompatActivity {
     private boolean isOutside(int x, int y) {
         return !maze.isValidPosition(x, y) ;
     }
+
     /**
      * Draw a visual cue to help the user unless the
      * map is on display anyway.
      * This is the map if current position faces a dead end
      * otherwise it is a compass rose.
      */
-//    private void drawHintIfNecessary() {
-//        if (isInMapMode())
-//            return; // no need for help
-//        // in testing environments, there is sometimes no panel to draw on
-//        // or the panel is unable to deliver a graphics object
-//        // check this and quietly move on if drawing is impossible
-//        if ((panel == null || panel.getBufferGraphics() == null)) {
-//            printWarning();
-//            return;
-//        }
-//        // if current position faces a dead end, show map with solution
-//        // for guidance
-//        if (maze.isFacingDeadEnd(px, py, cd)) {
-//            //System.out.println("Facing deadend, help by showing solution");
-//            mapView.draw(panel, px, py, cd.angle(), 0, true, true) ;
-//        }
-//        else {
-//            // draw compass rose
-//            cr.setCurrentDirection(cd);
-//            cr.paintComponent(panel.getBufferGraphics());
-//        }
-//        panel.update();
-//    }
+    private void drawHintIfNecessary() {
+        if (isInMapMode())
+            return; // no need for help
+        // in testing environments, there is sometimes no panel to draw on
+        // or the panel is unable to deliver a graphics object
+        // check this and quietly move on if drawing is impossible
+        if ((panel == null)) {
+            printWarning();
+            return;
+        }
+        // if current position faces a dead end, show map with solution
+        // for guidance
+        if (maze.isFacingDeadEnd(px, py, cd)) {
+            //System.out.println("Facing deadend, help by showing solution");
+            mapView.draw(panel, px, py, cd.angle(), 0, true, true) ;
+        }
+        else {
+            // draw compass rose
+            //cr.setCurrentDirection(cd);
+            //cr.paintComponent(panel);
+        }
+        panel.commit();
+    }
 
     /////////////////////// Methods for debugging ////////////////////////////////
 
-//    private void dbg(String str) {
-//        LOGGER.fine(str);
-//    }
+    private void dbg(String str) {
+        Log.v("PlayManually-dbg", str);
+    }
 
     private void logPosition() {
         int[] tmpDxDy = cd.getDxDyDirection();
@@ -533,5 +597,6 @@ public class PlayManuallyActivity extends AppCompatActivity {
                 angle+" dx="+dx+" dy="+dy+" "+viewdx+" "+viewdy);
                 */
     }
+
 
 }

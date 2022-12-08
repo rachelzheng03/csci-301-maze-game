@@ -385,7 +385,7 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
         // of type Singleton
         private static Singleton single_instance = null;
 
-        //maze built by the maze factry
+        //maze built by the maze factory
         public Maze maze;
 
         // Constructor

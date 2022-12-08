@@ -4,6 +4,7 @@
 package edu.wm.cs.cs301.RachelZheng.gui;
 
 import android.graphics.Color;
+import android.util.Log;
 
 import java.util.List;
 import java.util.logging.Logger;
@@ -421,7 +422,7 @@ public class FirstPersonView {
 
 		// moved code for drawing bits and pieces into yet another method to
 		// gain more clarity on what information is actually needed
-		panel.setColor(Color.GREEN);
+		panel.setColor(ColorTheme.getColor(wall.getColor()).toArgb());
 		boolean drawn = drawPolygons(x1, x2, y11, y12, y21, y22);
 
 		if (drawn && !wall.isSeen()) {

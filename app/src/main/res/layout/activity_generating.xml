@@ -6,6 +6,8 @@
     android:layout_height="match_parent"
     tools:context=".gui.GeneratingActivity">
 
+    ;
+
     <TextView
         android:id="@+id/loading"
         android:layout_width="0dp"
@@ -17,6 +19,7 @@
         android:text="@string/generating_maze"
         android:textAlignment="textStart"
         android:textSize="30sp"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
@@ -173,6 +176,7 @@
             android:text="@string/shaky"
             app:layout_constraintTop_toBottomOf="@+id/selectRobotSensorState"
             tools:layout_editor_absoluteX="285dp" />
+
     </RadioGroup>
 
     <TextView
@@ -184,5 +188,7 @@
         android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/progressBar" />
+
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

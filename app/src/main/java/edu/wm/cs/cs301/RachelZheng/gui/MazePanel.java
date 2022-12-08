@@ -13,31 +13,25 @@ import android.view.View;
 
 import androidx.annotation.Nullable;
 
+import edu.wm.cs.cs301.RachelZheng.R;
+
 public class MazePanel extends View implements P7PanelF22 {
 
     private Bitmap bitmap;
     private Canvas internalCanvas; //"the notepad" - canvas that keeps track of the changes until client class is ready to commit
     private Paint paint;
-    private final int VIEW_WIDTH=866;
-    private final int VIEW_HEIGHT=866;
-    private int BACKGROUND_TOP; //argb value of color of the top rectangle of the background
-    private int BACKGROUND_BOTTOM; //argb value of color of the bottom rectangle of the background
 
     public MazePanel(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
         paint=new Paint();
-        paint.setColor(Color.GRAY);
-        BACKGROUND_TOP=paint.getColor();
-        paint.setColor(Color.BLUE);
-        BACKGROUND_BOTTOM=paint.getColor();
-        bitmap=Bitmap.createBitmap(VIEW_WIDTH, VIEW_HEIGHT, Bitmap.Config.ARGB_8888);
+        bitmap=Bitmap.createBitmap(Constants.VIEW_WIDTH, Constants.VIEW_HEIGHT, Bitmap.Config.ARGB_8888);
         internalCanvas=new Canvas(bitmap);
     }
 
     @Override
     protected void onDraw(Canvas canvas) {
-        Log.v("mazepanel", "width="+String.valueOf(getWidth()));
-        Log.v("mazepanel", "height="+String.valueOf(getHeight()));
+        Log.v("MazePanel-onDraw", "width="+String.valueOf(getWidth()));
+        Log.v("MazePanel-onDraw", "height="+String.valueOf(getHeight()));
         assert(canvas!=null);
         canvas.drawBitmap(bitmap, 0, 0, paint);
 
@@ -66,10 +60,12 @@ public class MazePanel extends View implements P7PanelF22 {
 
     @Override
     public void addBackground(float percentToExit) {
-        paint.setColor(BACKGROUND_TOP);
-        addFilledRectangle(0, 0, VIEW_WIDTH, VIEW_HEIGHT/2);
-        paint.setColor(BACKGROUND_BOTTOM);
-        addFilledRectangle(0, VIEW_HEIGHT/2, VIEW_WIDTH, VIEW_HEIGHT/2);
+        Log.v("MazePanel", "adding background");
+        Log.v("MazePanel",   "stroke width: "+ paint.getStrokeWidth());
+        paint.setColor(ColorTheme.getColor(ColorTheme.MazeColors.BACKGROUND_TOP,percentToExit).toArgb());
+        addFilledRectangle(0, 0, Constants.VIEW_WIDTH, Constants.VIEW_HEIGHT/2);
+        paint.setColor(ColorTheme.getColor(ColorTheme.MazeColors.BACKGROUND_BOTTOM,percentToExit).toArgb());
+        addFilledRectangle(0, Constants.VIEW_HEIGHT/2, Constants.VIEW_WIDTH, Constants.VIEW_HEIGHT/2);
     }
 
     @Override
@@ -136,15 +132,15 @@ public class MazePanel extends View implements P7PanelF22 {
         internalCanvas.drawText(str, x, y, paint);
     }
 
+    @Override
+    public void setRenderingHint(P7RenderingHints hintKey, P7RenderingHints hintValue) {
+    }
+
     /**
-     * Set the thickness of the lines drawn by the paint.
-     * @param thickness The thickness of the line in pixels.
+     * Set line thickness
+     * @param thickness
      */
     public void setLineThickness(int thickness) {
         paint.setStrokeWidth(thickness);
-    }
-
-    @Override
-    public void setRenderingHint(P7RenderingHints hintKey, P7RenderingHints hintValue) {
     }
 }

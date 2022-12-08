@@ -11,6 +11,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
+        android:onClick="clickShowWalls"
         app:layout_constraintEnd_toStartOf="@+id/toggleMap"
         app:layout_constraintHorizontal_bias="0.534"
         app:layout_constraintStart_toStartOf="parent"
@@ -21,6 +22,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
+        android:onClick="clickShowMap"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -30,6 +32,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
+        android:onClick="clickShowSolution"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.486"
         app:layout_constraintStart_toEndOf="@+id/toggleMap"
@@ -49,8 +52,8 @@
         android:id="@+id/showMap"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="48dp"
-        android:text="@string/maze_map"
+        android:layout_marginEnd="32dp"
+        android:text="@string/show_map"
         app:layout_constraintEnd_toStartOf="@+id/showSolution"
         app:layout_constraintTop_toBottomOf="@+id/toggleMap" />
 
@@ -67,20 +70,21 @@
         android:id="@+id/mapView"
         android:layout_width="330dp"
         android:layout_height="330dp"
-        app:layout_constraintBottom_toTopOf="@id/relativeLayout"
+        android:layout_marginTop="72dp"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.493"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/showMap" />
 
     <RelativeLayout
         android:id="@+id/relativeLayout"
-        android:layout_width="310dp"
-        android:layout_height="218dp"
+        android:layout_width="220dp"
+        android:layout_height="160dp"
+        android:layout_marginBottom="48dp"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/mapView"
-        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent">
 
         <Button
@@ -91,13 +95,15 @@
             android:layout_alignParentTop="true"
             android:layout_alignParentEnd="true"
             android:layout_alignParentBottom="true"
-            android:layout_marginStart="115dp"
-            android:layout_marginTop="80dp"
-            android:layout_marginEnd="115dp"
-            android:layout_marginBottom="80dp"
+            android:layout_marginStart="75dp"
+            android:layout_marginTop="68dp"
+            android:layout_marginEnd="75dp"
+            android:layout_marginBottom="28dp"
             android:gravity="center"
             android:onClick="clickJump"
             android:text="@string/jump"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
             tools:layout_editor_absoluteX="120dp"
             tools:layout_editor_absoluteY="484dp" />
 
@@ -105,12 +111,10 @@
             android:id="@+id/imageButtonRight"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignParentTop="true"
             android:layout_alignParentEnd="true"
             android:layout_alignParentBottom="true"
-            android:layout_marginTop="81dp"
-            android:layout_marginEnd="52dp"
-            android:layout_marginBottom="81dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginBottom="30dp"
             android:onClick="clickRight"
             android:rotation="270"
             app:srcCompat="@drawable/dropdown_arrow"
@@ -121,12 +125,10 @@
             android:id="@+id/imageButtonUp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
             android:layout_alignParentTop="true"
             android:layout_alignParentEnd="true"
-            android:layout_marginStart="125dp"
-            android:layout_marginTop="27dp"
-            android:layout_marginEnd="125dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="78dp"
             android:onClick="clickUp"
             android:rotation="180"
             app:srcCompat="@drawable/dropdown_arrow"
@@ -137,68 +139,58 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentStart="true"
-            android:layout_alignParentTop="true"
             android:layout_alignParentBottom="true"
-            android:layout_marginStart="52dp"
-            android:layout_marginTop="82dp"
-            android:layout_marginBottom="80dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="116dp"
+            android:layout_marginBottom="30dp"
             android:adjustViewBounds="false"
             android:cropToPadding="false"
             android:onClick="clickLeft"
             android:rotation="90"
-            app:layout_constraintEnd_toStartOf="@+id/imageButtonRight"
-            app:srcCompat="@drawable/dropdown_arrow"
-            tools:layout_editor_absoluteY="478dp" />
-
-        <ImageButton
-            android:id="@+id/imageButtonDown"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_alignParentEnd="true"
-            android:layout_alignParentBottom="true"
-            android:layout_marginStart="125dp"
-            android:layout_marginTop="64dp"
-            android:layout_marginEnd="125dp"
-            android:layout_marginBottom="28dp"
-            android:onClick="clickDown"
-            app:layout_constraintTop_toBottomOf="@+id/imageButtonUp"
-            app:srcCompat="@drawable/dropdown_arrow"
-            tools:layout_editor_absoluteX="132dp" />
+            app:srcCompat="@drawable/dropdown_arrow" />
 
     </RelativeLayout>
 
-    <ImageButton
-        android:id="@+id/imageButton5"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="48dp"
-        android:layout_marginBottom="156dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/imageButton6"
-        app:layout_constraintVertical_bias="0.661"
-        app:srcCompat="@drawable/zoomout" />
-
-    <ImageButton
-        android:id="@+id/imageButton6"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="52dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/mapView"
-        app:srcCompat="@drawable/zoomin"
-        tools:layout_editor_absoluteY="410dp" />
+    <Button
+        android:id="@+id/ZoomIn"
+        android:layout_width="80dp"
+        android:layout_height="60dp"
+        android:layout_marginBottom="12dp"
+        android:insetTop="8dp"
+        android:insetBottom="8dp"
+        android:onClick="clickZoomIn"
+        android:text="@string/zoom_in"
+        android:textColor="#FFFFFF"
+        android:textSize="13sp"
+        app:iconPadding="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/mapView"
+        app:layout_constraintEnd_toStartOf="@id/ZoomOut"
+        app:layout_constraintHorizontal_bias="0.785"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <Button
-        android:id="@+id/shortcut"
+        android:id="@+id/ZoomOut"
+        android:layout_width="80dp"
+        android:layout_height="60dp"
+        android:layout_marginEnd="108dp"
+        android:layout_marginBottom="12dp"
+        android:insetTop="8dp"
+        android:insetBottom="8dp"
+        android:onClick="clickZoomOut"
+        android:text="@string/zoom_out"
+        android:textColor="#FFFFFF"
+        android:textSize="13sp"
+        app:layout_constraintBottom_toTopOf="@+id/mapView"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/remainingBattery"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/shortcut"
-        android:onClick="clickShortcut"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:text="@string/remaining_battery"
+        android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/relativeLayout" />
+        app:layout_constraintTop_toBottomOf="@+id/mapView" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

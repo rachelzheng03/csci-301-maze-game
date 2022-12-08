@@ -17,7 +17,7 @@
     <string name="revisit">Revisit</string>
     <string name="explore">Explore</string>
     <string name="togglebutton">ToggleButton</string>
-    <string name="maze_map">Maze Map</string>
+    <string name="show_map">Show Full Map</string>
     <string name="show_solution">Show Solution</string>
     <string name="jump">Jump</string>
     <string name="shortcut">Shortcut</string>
@@ -26,5 +26,8 @@
     <string name="shortest_path_length">Shortest Path Length:</string>
     <string name="total_energy_consumption">Total Energy Consumption:</string>
     <string name="to_play_again_press_the_back_button">To play again: press the back button</string>
+    <string name="zoom_in">Zoom In</string>
+    <string name="zoom_out">Zoom Out</string>
+    <string name="remaining_battery">REMAINING BATTERY: 3500</string>
 
 </resources>

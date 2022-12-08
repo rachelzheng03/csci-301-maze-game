@@ -45,6 +45,8 @@ public class AMazeActivity extends AppCompatActivity implements AdapterView.OnIt
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        ColorTheme.setColorTheme(ColorTheme.ColorThemeSelection.ADVANCED);
+
         //default values
         mazeSize=0;
         mazeAlgorithm="DFS";
@@ -164,7 +166,7 @@ public class AMazeActivity extends AppCompatActivity implements AdapterView.OnIt
         roomSpinner = (Spinner) findViewById(R.id.spinner2);
 
         mazeAlgorithm= (String) algorithmSpinner.getSelectedItem();
-        rooms = roomSpinner.getSelectedItem().equals("Yes");
+        rooms = roomSpinner.getSelectedItem().equals("No");
         Log.v("AMazeActivity", "MazeAlgorithm: " + mazeAlgorithm);
         Log.v("AMazeActivity", "Rooms: " + rooms);
 

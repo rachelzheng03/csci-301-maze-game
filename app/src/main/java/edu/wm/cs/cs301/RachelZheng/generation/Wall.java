@@ -1,14 +1,12 @@
 package edu.wm.cs.cs301.RachelZheng.generation;
 
-import android.graphics.Color;
-
 import java.util.List;
 import java.util.logging.Logger;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
-//import edu.wm.cs.cs301.RachelZheng.gui.ColorTheme;
+import edu.wm.cs.cs301.RachelZheng.gui.ColorTheme;
 import edu.wm.cs.cs301.RachelZheng.gui.MazeFileWriter;
 
 /**
@@ -124,8 +122,7 @@ public class Wall {
         partition = false;
         seen = false;
         // determine color
-        //setColor(ColorTheme.getWallColor(distance, cc, getExtensionX()));
-        setColor(Color.RED); //changed
+        setColor(ColorTheme.getWallColor(distance, cc, getExtensionX()));
         // all fields initialized
     }
 
