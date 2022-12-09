@@ -29,6 +29,10 @@
     <string name="zoom_in">Zoom In</string>
     <string name="zoom_out">Zoom Out</string>
     <string name="remaining_energy">Remaining Energy:</string>
-    <string name="objective_message">Help the ghost bride escape the groom or be trapped forever!</string>
+    <string name="objective_message">Help the ghost bride escape before the groom finds her or be trapped forever!</string>
+    <string name="select_speed">Select Speed:</string>
+    <string name="slow">Slow</string>
+    <string name="normal">Normal</string>
+    <string name="fast">Fast</string>
 
 </resources>

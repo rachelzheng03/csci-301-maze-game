@@ -17,7 +17,11 @@ import android.os.SystemClock;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import edu.wm.cs.cs301.RachelZheng.R;
 import edu.wm.cs.cs301.RachelZheng.generation.CardinalDirection;
@@ -32,12 +36,13 @@ public class PlayAnimationActivity extends AppCompatActivity {
     private static final String TAG="PlayAnimation: ";
     static int totalPathLength;
     int shortestPathLength;
-    int energyConsumption;
     private static int battery;
 
-    private TextView remainingBattery;
     private ImageView playButton;
     private Boolean isPaused; //true if animation is paused, false otherwise
+    private ProgressBar energyBar;
+    private RadioGroup speedRadioGroup;
+    private int speedMS; //speed in milliseconds - Fast: 250, Normal:500, Slow:1000 (1sec)
     private ImageView forwardSensorLight;
     private ImageView leftSensorLight;
     private ImageView rightSensorLight;
@@ -120,12 +125,12 @@ public class PlayAnimationActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_play_animation);
 
-        energyConsumption=0;
         battery=3500;
         GeneratingActivity.Singleton mazeSingleton= GeneratingActivity.Singleton.getInstance();
         setMaze(mazeSingleton.maze);
-        remainingBattery=findViewById(R.id.remainingEnergy);
+        energyBar=findViewById(R.id.energyBar);
         playButton=findViewById(R.id.playButton);
+        speedRadioGroup=findViewById(R.id.speedRadioGroup);
         threadHandler = new Handler(Looper.getMainLooper());
         forwardSensorLight=findViewById(R.id.forwardSensorLight);
         leftSensorLight=findViewById(R.id.leftSensorLight);
@@ -216,7 +221,7 @@ public class PlayAnimationActivity extends AppCompatActivity {
         Intent intent=new Intent(this, WinningActivity.class);
         intent.putExtra(TOTAL_PATH_LENGTH, totalPathLength);
         intent.putExtra(SHORTEST_PATH_LENGTH, shortestPathLength);
-        intent.putExtra(ENERGY_CONSUMPTION, energyConsumption);
+        intent.putExtra(ENERGY_CONSUMPTION, robotDriver.getEnergyConsumption());
         startActivity(intent);
     }
 
@@ -228,7 +233,7 @@ public class PlayAnimationActivity extends AppCompatActivity {
         Intent intent=new Intent(this, LosingActivity.class);
         intent.putExtra(TOTAL_PATH_LENGTH, totalPathLength);
         intent.putExtra(SHORTEST_PATH_LENGTH, shortestPathLength);
-        intent.putExtra(ENERGY_CONSUMPTION, energyConsumption);
+        intent.putExtra(ENERGY_CONSUMPTION, robotDriver.getEnergyConsumption());
         intent.putExtra(REASON_FOR_LOSS, reasonForLoss);
         startActivity(intent);
     }
@@ -258,6 +263,10 @@ public class PlayAnimationActivity extends AppCompatActivity {
         handleUserInput(Constants.UserInput.ZOOMOUT);
     }
 
+    /**
+     * Pause/resume the animation
+     * @param view
+     */
     public void clickPlay(View view) {
         isPaused=!isPaused;
         if (isPaused) {
@@ -269,6 +278,29 @@ public class PlayAnimationActivity extends AppCompatActivity {
             startRobotDriver();
         }
 
+    }
+
+    /**
+     * Set the speed of the animation based on the speed selected
+     * @param view
+     */
+    public void clickSpeed(View view) {
+        int radioId = speedRadioGroup.getCheckedRadioButtonId();
+
+        RadioButton speedRadioButton = findViewById(radioId);
+        //set robotConfiguration to value of the selected radio button
+        String speed = (String) speedRadioButton.getText();
+        switch (speed){
+            case "Fast":
+                speedMS=250;
+                break;
+            case "Normal":
+                speedMS=500;
+                break;
+            case "Slow":
+                speedMS=1000;
+                break;
+        }
     }
 
     /**
@@ -317,7 +349,8 @@ public class PlayAnimationActivity extends AppCompatActivity {
      */
     private void startRobotDriver() {
         Log.v(TAG+"startRobotDriver()", "inside startRobotDriver");
-        threadHandler.postDelayed(robotDriverRunnable, 500);
+        speedMS=500; //default speed - 500 milliseconds
+        threadHandler.postDelayed(robotDriverRunnable, speedMS);
     }
 
     /**
@@ -343,6 +376,7 @@ public class PlayAnimationActivity extends AppCompatActivity {
             if(!robot.isAtExit()) {
                 try {
                     robotDriver.drive1Step2Exit();
+                    updateEnergyBar();
                 } catch (Exception e) {
                     e.printStackTrace();
                     switchToLosing("battery");
@@ -353,6 +387,7 @@ public class PlayAnimationActivity extends AppCompatActivity {
             else {
                 try {
                     if (robotDriver.drive2Exit())
+                        updateEnergyBar();
                         facingExit=true;
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -361,9 +396,23 @@ public class PlayAnimationActivity extends AppCompatActivity {
                 }
             }
             Log.v(TAG, "starting next step in run for animation");
-            threadHandler.postDelayed(this, 1000);
+            threadHandler.postDelayed(this, speedMS);
         }
     };
+
+    private void updateEnergyBar() {
+        Log.v(TAG, "updateEnergyBar");
+        Handler energyHandler=new Handler(Looper.getMainLooper());
+        energyHandler.post(new Runnable() {
+            @Override
+            public void run() {
+                Log.v(TAG, "updateEnergyBar - run()");
+                int progress = (int) ((robot.getBatteryLevel()/3500)*100);
+                System.out.println(progress);
+                energyBar.setProgress(progress);
+            }
+        });
+    }
 
     /**
      * starts the failure and repair process for relevant sensors based on the robot configuration the user chose
@@ -432,19 +481,25 @@ public class PlayAnimationActivity extends AppCompatActivity {
         switch (sensorState){
             case "Mediocre":
                 robot.stopFailureAndRepairProcess(Robot.Direction.LEFT);
+                leftThread.interrupt();
                 robot.stopFailureAndRepairProcess(Robot.Direction.RIGHT);
+                rightThread.interrupt();
                 break;
             case "SoSo" :
                 robot.stopFailureAndRepairProcess(FORWARD);
                 forwardThread.interrupt();
                 robot.stopFailureAndRepairProcess(Robot.Direction.BACKWARD);
+                backwardThread.interrupt();
                 break;
             case "Shaky":
                 robot.stopFailureAndRepairProcess(FORWARD);
                 forwardThread.interrupt();
                 robot.stopFailureAndRepairProcess(Robot.Direction.LEFT);
+                leftThread.interrupt();
                 robot.stopFailureAndRepairProcess(Robot.Direction.RIGHT);
+                rightThread.interrupt();
                 robot.stopFailureAndRepairProcess(Robot.Direction.BACKWARD);
+                backwardThread.interrupt();
                 break;
             default:
                 Log.w(TAG+"setRobot()", "sensor state received is invalid");
@@ -475,6 +530,10 @@ public class PlayAnimationActivity extends AppCompatActivity {
             }
         }
 
+        /**
+         * Change the image for the corresponding sensor to the green circle to indicate a working sensor
+         * @param direction of sensor
+         */
         private void makeSensorGreen(Robot.Direction direction) {
             switch (direction){
                 case FORWARD:
@@ -512,6 +571,10 @@ public class PlayAnimationActivity extends AppCompatActivity {
             }
         }
 
+        /**
+         * Change the image for the corresponding sensor to the red circle to indicate a failing sensor
+         * @param direction of sensor
+         */
         private void makeSensorRed(Robot.Direction direction) {
             switch (direction){
                 case FORWARD:
