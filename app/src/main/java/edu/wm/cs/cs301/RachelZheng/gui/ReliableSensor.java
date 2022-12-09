@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package edu.wm.cs.cs301.RachelZheng.gui;
 
@@ -8,61 +8,61 @@ import edu.wm.cs.cs301.RachelZheng.generation.Maze;
 import edu.wm.cs.cs301.RachelZheng.gui.Robot.Direction;
 
 /**
- * Responsibilities: 
- * 1)Calculate distance to a wallboard based on direction of sensor. 
+ * Responsibilities:
+ * 1)Calculate distance to a wallboard based on direction of sensor.
  * 2)Calculate energy used to get distance
- * 
+ *
  * Collaborators: CardinalDirection, Maze
  * @author Rachel Zheng
  *
  */
 public class ReliableSensor implements DistanceSensor {
-	
+
 	//private fields
-	private static final float ENERGY_CONSUMPTION_SENSING=1; //how much energy it takes to sense in one direction 
+	private static final float ENERGY_CONSUMPTION_SENSING=1; //how much energy it takes to sense in one direction
 	protected Maze maze;
 	protected Direction mountedDirection; //direction of sensor relative to the robot
 	private boolean operational;
-	
+
 	//constructor
 	public ReliableSensor() {
 		maze=null;
 		mountedDirection=null;
 		operational=true;
 	}
-	
+
 	@Override
 	public int distanceToObstacle(int[] currentPosition, CardinalDirection currentDirection, float[] powersupply)
 			throws Exception {
 		// TODO Auto-generated method stub
 
-		//if any parameters are null, throw IllegalArgument Exception			
+		//if any parameters are null, throw IllegalArgument Exception
 		if (currentPosition==null||currentDirection==null||powersupply==null)
 			throw new IllegalArgumentException();
-		
+
 		assert(maze!=null);
-		
+
 		//if "x" of current position is out of bounds, throw IllegalArgument Exception
-		if (currentPosition[0] < 0 || currentPosition[0] >= maze.getWidth()) 
+		if (currentPosition[0] < 0 || currentPosition[0] >= maze.getWidth())
 			throw new IllegalArgumentException();
-	
+
 		//if "y" of current position is out of bounds, throw IllegalArgument Exception
 		if(currentPosition[1] < 0 || currentPosition[1] >= maze.getHeight())
 			throw new IllegalArgumentException();
-		
+
 		float currentPower = powersupply[0];
-		//if sensor not operational, throw SensorFailure 
-		
+		//if sensor not operational, throw SensorFailure
+
 		//if power at 0 or less, throw PowerFailure
 		if (currentPower<=0)
 			throw new Error("Power Failure: power supply is insufficient for the operation");
-		
+
 		//count how many steps it takes to get to a wall in the direction of the sensor relative to the robot
 		int step=0;
 		assert(mountedDirection instanceof Direction);
-		
+
 		//BEWARE: north and south are flipped (counter-intuitive)
-		
+
 		//case1: current direction is North.
 		//1.a mounted direction is forward: decrement height from current height until wall is hit or position is exit
 		//1.b mounted direction is backward: increment height from current height until wall is hit or position is exit
@@ -70,7 +70,7 @@ public class ReliableSensor implements DistanceSensor {
 		//1.d mD is right: increment width from current width until wall is hit or position is exit
 		if (currentDirection==CardinalDirection.North) {
 			switch (mountedDirection) {
-			case FORWARD: 
+			case FORWARD:
 				step=stepsSouthUntilWall(currentPosition);
 				break;
 			case BACKWARD:
@@ -84,15 +84,15 @@ public class ReliableSensor implements DistanceSensor {
 				break;
 			}
 		}
-		
+
 		//case2: current direction is East
 		//2.a mD is forward: go east relative to floorplan until wall is hit or position is exit
 		//2.b mD is backward: go west relative to floorplan until wall is hit or position is exit
 		//2.c mD is left: go north relative to floorplan until wall is hit or position is exit
-		//2.d mD is right: go south relative to floorplan until wall is hit or position is exit	
+		//2.d mD is right: go south relative to floorplan until wall is hit or position is exit
 		else if (currentDirection==CardinalDirection.East) {
 			switch (mountedDirection) {
-			case FORWARD: 
+			case FORWARD:
 				step=stepsEastUntilWall(currentPosition);
 				break;
 			case BACKWARD:
@@ -106,15 +106,15 @@ public class ReliableSensor implements DistanceSensor {
 				break;
 			}
 		}
-		
+
 		//case3: current direction is South
 		//3.a mD is forward: go south relative to floorplan until wall is hit or position is exit
 		//3.b mD is backward: go north relative to floorplan until wall is hit or position is exit
 		//3.c mD is left: go east relative to floorplan until wall is hit or position is exit
-		//3.d mD is right: go west relative to floorplan until wall is hit or position is exit	
+		//3.d mD is right: go west relative to floorplan until wall is hit or position is exit
 		else if (currentDirection==CardinalDirection.South) {
 			switch (mountedDirection) {
-			case FORWARD: 
+			case FORWARD:
 				step=stepsNorthUntilWall(currentPosition);
 				break;
 			case BACKWARD:
@@ -128,7 +128,7 @@ public class ReliableSensor implements DistanceSensor {
 				break;
 			}
 		}
-		
+
 		//case4: current direction is West
 		//4.a mD is forward: go west relative to floorplan until wall is hit or position is exit
 		//4.b mD is backward: go east relative to floorplan until wall is hit or position is exit
@@ -136,7 +136,7 @@ public class ReliableSensor implements DistanceSensor {
 		//4.d mD is right: go north relative to floorplan until wall is hit or position is exit
 		else if (currentDirection==CardinalDirection.West) {
 			switch (mountedDirection) {
-			case FORWARD: 
+			case FORWARD:
 				step=stepsWestUntilWall(currentPosition);
 				break;
 			case BACKWARD:
@@ -150,15 +150,15 @@ public class ReliableSensor implements DistanceSensor {
 				break;
 			}
 		}
-		
+
 		//decrement power by 1
 		powersupply[0]=currentPower-ENERGY_CONSUMPTION_SENSING;
-		
+
 		//return number of steps to nearest wall in direction of robot or Integer.Max_Value if robot is facing exit
-		return step; 
+		return step;
 
 	}
-	
+
 	/**
 	 * Finds how many steps it takes a robot to get to next wall in the direction, North
 	 * @param currentPosition: coordinates (width, height) of where the robot is at on the maze
@@ -174,11 +174,11 @@ public class ReliableSensor implements DistanceSensor {
 				return Integer.MAX_VALUE;
 			if (!maze.hasWall(currentPosition[0], h, CardinalDirection.South))
 				step++;
-			
+
 		}
 		return step;
 	}
-	
+
 	/**
 	 * Finds how many steps it takes a robot to get to next wall in the direction, East
 	 * @param currentPosition: coordinates (width, height) of where the robot is at on the maze
@@ -197,7 +197,7 @@ public class ReliableSensor implements DistanceSensor {
 		}
 		return step;
 	}
-	
+
 	/**
 	 * Finds how many steps it takes a robot to get to next wall in the direction, South
 	 * @param currentPosition: coordinates (width, height) of where the robot is at on the maze
@@ -216,7 +216,7 @@ public class ReliableSensor implements DistanceSensor {
 		}
 		return step;
 	}
-	
+
 	/**
 	 * Finds how many steps it takes a robot to get to next wall in the direction, West
 	 * @param currentPosition: coordinates (width, height) of where the robot is at on the maze
@@ -235,8 +235,8 @@ public class ReliableSensor implements DistanceSensor {
 		}
 		return step;
 	}
-	
-	
+
+
 	@Override
 	public void setMaze(Maze maze) {
 		// TODO Auto-generated method stub
@@ -259,8 +259,8 @@ public class ReliableSensor implements DistanceSensor {
 		// TODO Auto-generated method stub
 		return ENERGY_CONSUMPTION_SENSING;
 	}
-	
-	
+
+
 	@Override
 	public void startFailureAndRepairProcess(int meanTimeBetweenFailures, int meanTimeToRepair)
 			throws UnsupportedOperationException {
@@ -275,7 +275,7 @@ public class ReliableSensor implements DistanceSensor {
 		throw new UnsupportedOperationException("method not implemented for reliable sensor");
 
 	}
-	
+
 	public boolean getOperational() {
 		return operational;
 	}

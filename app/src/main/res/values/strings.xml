@@ -28,6 +28,6 @@
     <string name="to_play_again_press_the_back_button">To play again: press the back button</string>
     <string name="zoom_in">Zoom In</string>
     <string name="zoom_out">Zoom Out</string>
-    <string name="remaining_battery">REMAINING BATTERY: 3500</string>
+    <string name="remaining_energy">Remaining Energy:</string>
 
 </resources>

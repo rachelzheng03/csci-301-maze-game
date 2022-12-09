@@ -19,13 +19,10 @@ public class PlayManuallyActivity extends AppCompatActivity {
 
     static final String TOTAL_PATH_LENGTH = "edu.wm.cs.cs301.RachelZheng.TOTAL_PATH_LENGTH";
     static final String SHORTEST_PATH_LENGTH = "edu.wm.cs.cs301.RachelZheng.SHORTEST_PATH_LENGTH" ;
-    static final String ENERGY_CONSUMPTION = "edu.wm.cs.cs301.RachelZheng.ENERGY_CONSUMPTION";
     static final String REASON_FOR_LOSS="edu.wm.cs.cs301.RachelZheng.REASON_FOR_LOSS";
     int totalPathLength;
     int shortestPathLength;
-    int energyConsumption;
-    private int battery;
-    private TextView remainingBattery;
+
 
 
     /**
@@ -93,12 +90,9 @@ public class PlayManuallyActivity extends AppCompatActivity {
         setContentView(R.layout.activity_play_manually);
 
         totalPathLength=0;
-        energyConsumption=0;
-        battery=3500;
         GeneratingActivity.Singleton mazeSingleton= GeneratingActivity.Singleton.getInstance();
         setMaze(mazeSingleton.maze);
         start((MazePanel) findViewById(R.id.mapView));
-        remainingBattery=findViewById(R.id.remainingBattery);
         shortestPathLength=maze.getDistanceToExit(maze.getStartingPosition()[0], maze.getStartingPosition()[1]);
     }
 
@@ -111,36 +105,27 @@ public class PlayManuallyActivity extends AppCompatActivity {
     }
 
     /**
-     * switch to winning state and pass along info for total path length, shortest path length, and energy consumption
+     * switch to winning state and pass along info for total path length and shortest path length
      */
     private void switchToWinning() {
-        setEnergyConsumption();
         Intent intent=new Intent(this, WinningActivity.class);
         intent.putExtra(TOTAL_PATH_LENGTH, totalPathLength);
         intent.putExtra(SHORTEST_PATH_LENGTH, shortestPathLength);
-        intent.putExtra(ENERGY_CONSUMPTION, energyConsumption);
         startActivity(intent);
     }
 
     /**
-     * switch to losing state and pass along info for total path length, shortest path length, and energy consumption
+     * switch to losing state and pass along info for total path length and shortest path length
      */
     private void switchToLosing(String reasonForLoss){
-        setEnergyConsumption();
         Intent intent=new Intent(this, LosingActivity.class);
         intent.putExtra(TOTAL_PATH_LENGTH, totalPathLength);
         intent.putExtra(SHORTEST_PATH_LENGTH, shortestPathLength);
-        intent.putExtra(ENERGY_CONSUMPTION, energyConsumption);
         intent.putExtra(REASON_FOR_LOSS, reasonForLoss);
         startActivity(intent);
     }
 
-    /**
-     * calculate and set the energyConsumption
-     */
-    private void setEnergyConsumption() {
-        energyConsumption=3500-battery;
-    }
+
 
     /**
      * Jump when jump button is clicked. For P6, since there is no maze yet, it just sends a message to logcat
@@ -302,15 +287,8 @@ public class PlayManuallyActivity extends AppCompatActivity {
             case UP: // move forward
                 Log.v("PlayManually","Move 1 step forward");
                 walk(1);
-                //subtract energy needed for walk
-                battery-=6;
                 //increment path length by 1
                 totalPathLength+=1;
-                //check if robot has ran out of battery
-                if (battery<=0)
-                    switchToLosing("battery");
-                //update battery displayed on screen
-                updateBatteryText(battery);
                 // check termination, did we leave the maze?
                 if (isOutside(px,py)) {
                     // TODO: provide actual path length
@@ -320,24 +298,10 @@ public class PlayManuallyActivity extends AppCompatActivity {
             case LEFT: // turn left
                 Log.v("PlayManually","Turn left");
                 rotate(1);
-                //subtract energy needed for rotate
-                battery-=3;
-                //check if robot has ran out of battery
-                if (battery<=0)
-                    switchToLosing("battery");
-                //update battery displayed on screen
-                updateBatteryText(battery);
                 break;
             case RIGHT: // turn right
                 Log.v("PlayManually","Turn right");
                 rotate(-1);
-                //subtract energy needed for rotate
-                battery-=3;
-                //check if robot has ran out of battery
-                if (battery<=0)
-                    switchToLosing("battery");
-                //update battery displayed on screen
-                updateBatteryText(battery);
                 break;
             case RETURNTOTITLE: // escape to title screen
                 //switchToTitle();
@@ -350,13 +314,8 @@ public class PlayManuallyActivity extends AppCompatActivity {
                     setCurrentPosition(px + tmpDxDy[0], py + tmpDxDy[1]) ;
                     draw(cd.angle(), 0) ;
                 }
-                //subtract energy needed for jump
-                battery-=40;
                 //increment path length by 1
                 totalPathLength+=1;
-                //check if robot is out of battery and switch to losing activity if no more battery
-                if (battery<=0)
-                    switchToLosing("battery");
                 break;
             case TOGGLELOCALMAP: // show local information: current position and visible walls
                 // precondition for showMaze and showSolution to be effective
@@ -386,13 +345,7 @@ public class PlayManuallyActivity extends AppCompatActivity {
         return true;
     }
 
-    /**
-     * Update the remaining battery on UI
-     * @param battery
-     */
-    private void updateBatteryText(int battery) {
-        remainingBattery.setText("REMAINING BATTERY: "+battery);
-    }
+
 
     /**
      * Draws the current content on panel to show it on screen.

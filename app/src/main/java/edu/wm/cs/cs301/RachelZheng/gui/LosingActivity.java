@@ -1,6 +1,6 @@
 package edu.wm.cs.cs301.RachelZheng.gui;
 
-import static edu.wm.cs.cs301.RachelZheng.gui.PlayManuallyActivity.ENERGY_CONSUMPTION;
+import static edu.wm.cs.cs301.RachelZheng.gui.PlayAnimationActivity.ENERGY_CONSUMPTION;
 import static edu.wm.cs.cs301.RachelZheng.gui.PlayManuallyActivity.SHORTEST_PATH_LENGTH;
 import static edu.wm.cs.cs301.RachelZheng.gui.PlayManuallyActivity.TOTAL_PATH_LENGTH;
 
