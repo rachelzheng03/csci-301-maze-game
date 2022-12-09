@@ -48,12 +48,10 @@ public class UnreliableSensor extends ReliableSensor implements Runnable {
 				Thread.sleep(meanTimeBetweenFailures*1000);
 				//fail sensor
 				operational=false;
-				PlayAnimationActivity.makeSensorRed(mountedDirection);
 				Log.v(TAG, operational+" "+" "+mountedDirection);
 				Thread.sleep(meanTimeToRepair*1000);
 				//sensor repaired
 				operational=true;
-				PlayAnimationActivity.makeSensorGreen(mountedDirection);
 				Log.v(TAG, operational+" "+" "+mountedDirection);
 			}
 		} catch (InterruptedException e) {

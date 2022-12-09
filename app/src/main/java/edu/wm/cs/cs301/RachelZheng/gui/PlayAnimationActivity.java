@@ -2,8 +2,11 @@ package edu.wm.cs.cs301.RachelZheng.gui;
 
 import static edu.wm.cs.cs301.RachelZheng.gui.GeneratingActivity.MAZE_DRIVER;
 import static edu.wm.cs.cs301.RachelZheng.gui.GeneratingActivity.SENSOR_STATE;
+import static edu.wm.cs.cs301.RachelZheng.gui.Robot.Direction.BACKWARD;
+import static edu.wm.cs.cs301.RachelZheng.gui.Robot.Direction.FORWARD;
+import static edu.wm.cs.cs301.RachelZheng.gui.Robot.Direction.LEFT;
+import static edu.wm.cs.cs301.RachelZheng.gui.Robot.Direction.RIGHT;
 
-import androidx.annotation.DrawableRes;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
@@ -36,6 +39,14 @@ public class PlayAnimationActivity extends AppCompatActivity {
     private ImageView playButton;
     private Boolean isPaused; //true if animation is paused, false otherwise
     private ImageView forwardSensorLight;
+    private ImageView leftSensorLight;
+    private ImageView rightSensorLight;
+    private ImageView backwardSensorLight;
+    private Thread forwardThread; //thread responsible for the visualization of the forward sensor's operational state
+    private Thread leftThread; //thread responsible for the visualization of the left sensor's operational state
+    private Thread rightThread; //thread responsible for the visualization of the right sensor's operational state
+    private Thread backwardThread; //thread responsible for the visualization of the backward sensor's operational state
+
 
     private ReliableRobot reliableRobot;
     private UnreliableRobot unreliableRobot;
@@ -104,7 +115,6 @@ public class PlayAnimationActivity extends AppCompatActivity {
     static boolean started;
 
 
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -117,6 +127,10 @@ public class PlayAnimationActivity extends AppCompatActivity {
         remainingBattery=findViewById(R.id.remainingEnergy);
         playButton=findViewById(R.id.playButton);
         threadHandler = new Handler(Looper.getMainLooper());
+        forwardSensorLight=findViewById(R.id.forwardSensorLight);
+        leftSensorLight=findViewById(R.id.leftSensorLight);
+        rightSensorLight=findViewById(R.id.rightSensorLight);
+        backwardSensorLight=findViewById(R.id.backwardSensorLight);
 
 
         //robot and driver configurations
@@ -156,14 +170,14 @@ public class PlayAnimationActivity extends AppCompatActivity {
         }
 
         if(robotState.equals("Premium")) {
-            reliableRobot.addDistanceSensor(reliableRobot.forwardSensor, Robot.Direction.FORWARD);
+            reliableRobot.addDistanceSensor(reliableRobot.forwardSensor, FORWARD);
             reliableRobot.addDistanceSensor(reliableRobot.backwardSensor, Robot.Direction.BACKWARD);
             reliableRobot.addDistanceSensor(reliableRobot.leftSensor, Robot.Direction.LEFT);
             reliableRobot.addDistanceSensor(reliableRobot.rightSensor, Robot.Direction.RIGHT);
             robot=reliableRobot;
         }
         else {
-            unreliableRobot.addDistanceSensor(unreliableRobot.forwardSensor, Robot.Direction.FORWARD);
+            unreliableRobot.addDistanceSensor(unreliableRobot.forwardSensor, FORWARD);
             unreliableRobot.addDistanceSensor(unreliableRobot.backwardSensor, Robot.Direction.BACKWARD);
             unreliableRobot.addDistanceSensor(unreliableRobot.leftSensor, Robot.Direction.LEFT);
             unreliableRobot.addDistanceSensor(unreliableRobot.rightSensor, Robot.Direction.RIGHT);
@@ -315,30 +329,39 @@ public class PlayAnimationActivity extends AppCompatActivity {
     }
 
     private Runnable robotDriverRunnable = new Runnable() {
+        Boolean facingExit=false;
         @Override
         public void run() {
             Log.v(TAG, "starting run for animation");
+            //if robot is facing the exit move 1 step forward and switch to winning screen
+            if (facingExit){
+                robot.move(1);
+                switchToWinning();
+                return;
+            }
+            //move 1 step towards the exit if not at the exit
             if(!robot.isAtExit()) {
                 try {
                     robotDriver.drive1Step2Exit();
                 } catch (Exception e) {
                     e.printStackTrace();
+                    switchToLosing("battery");
+                    return;
                 }
             }
-            else if (robot.canSeeThroughTheExitIntoEternity(Robot.Direction.FORWARD)){
-                robot.move(1);
-                switchToWinning();
-                return;
-            }
-            else{
+            //if at exit, turn to face the exit
+            else {
                 try {
-                    robotDriver.drive1Step2Exit();
+                    if (robotDriver.drive2Exit())
+                        facingExit=true;
                 } catch (Exception e) {
                     e.printStackTrace();
+                    switchToLosing("battery");
+                    return;
                 }
             }
             Log.v(TAG, "starting next step in run for animation");
-            threadHandler.postDelayed(this, 5000);
+            threadHandler.postDelayed(this, 1000);
         }
     };
 
@@ -350,22 +373,51 @@ public class PlayAnimationActivity extends AppCompatActivity {
         switch (sensorState){
             case "Mediocre":
                 robot.startFailureAndRepairProcess(Robot.Direction.LEFT, 4,2);
+                //start visualization of the operational state of left sensor
+                leftThread = new Thread(new SensorRunnable(LEFT));
+                leftThread.start();
                 SystemClock.sleep(1300);
+
                 robot.startFailureAndRepairProcess(Robot.Direction.RIGHT, 4,2);
+                //start visualization of the operational state of right sensor
+                rightThread=new Thread(new SensorRunnable(RIGHT));
+                rightThread.start();
                 break;
             case "SoSo" :
-                robot.startFailureAndRepairProcess(Robot.Direction.FORWARD, 4,2);
+                robot.startFailureAndRepairProcess(FORWARD, 4,2);
+                //start visualization of the operational state of forward sensor
+                forwardThread=new Thread(new SensorRunnable(FORWARD));
+                forwardThread.start();
                 SystemClock.sleep(1300);
+
                 robot.startFailureAndRepairProcess(Robot.Direction.BACKWARD, 4,2);
+                //start visualization of the operational state of forward sensor
+                backwardThread=new Thread(new SensorRunnable(BACKWARD));
+                backwardThread.start();
                 break;
             case "Shaky":
-                robot.startFailureAndRepairProcess(Robot.Direction.FORWARD, 4,2);
+                robot.startFailureAndRepairProcess(FORWARD, 4,2);
+                //start visualization of the operational state of forward sensor
+                forwardThread=new Thread(new SensorRunnable(FORWARD));
+                forwardThread.start();
                 SystemClock.sleep(1300);
+
                 robot.startFailureAndRepairProcess(Robot.Direction.LEFT,4,2);
+                //start visualization of the operational state of left sensor
+                leftThread = new Thread(new SensorRunnable(LEFT));
+                leftThread.start();
                 SystemClock.sleep(1300);
+
                 robot.startFailureAndRepairProcess(Robot.Direction.RIGHT, 4, 2);
+                //start visualization of the operational state of right sensor
+                rightThread=new Thread(new SensorRunnable(RIGHT));
+                rightThread.start();
                 SystemClock.sleep(1300);
+
                 robot.startFailureAndRepairProcess(Robot.Direction.BACKWARD, 4,2);
+                //start visualization of the operational state of forward sensor
+                backwardThread=new Thread(new SensorRunnable(BACKWARD));
+                backwardThread.start();
                 break;
             default:
                 Log.w(TAG+"setRobot()", "sensor state received is invalid");
@@ -383,11 +435,13 @@ public class PlayAnimationActivity extends AppCompatActivity {
                 robot.stopFailureAndRepairProcess(Robot.Direction.RIGHT);
                 break;
             case "SoSo" :
-                robot.stopFailureAndRepairProcess(Robot.Direction.FORWARD);
+                robot.stopFailureAndRepairProcess(FORWARD);
+                forwardThread.interrupt();
                 robot.stopFailureAndRepairProcess(Robot.Direction.BACKWARD);
                 break;
             case "Shaky":
-                robot.stopFailureAndRepairProcess(Robot.Direction.FORWARD);
+                robot.stopFailureAndRepairProcess(FORWARD);
+                forwardThread.interrupt();
                 robot.stopFailureAndRepairProcess(Robot.Direction.LEFT);
                 robot.stopFailureAndRepairProcess(Robot.Direction.RIGHT);
                 robot.stopFailureAndRepairProcess(Robot.Direction.BACKWARD);
@@ -397,17 +451,103 @@ public class PlayAnimationActivity extends AppCompatActivity {
         }
     }
 
-    public static void makeSensorGreen(Robot.Direction mountedDirection) {
-        Handler staticHandler=new Handler(Looper.getMainLooper());
-        staticHandler.post(new Runnable() {
-            @Override
-            public void run() {
+    class SensorRunnable implements Runnable{
 
+        Robot.Direction sensorDirection;
+
+        SensorRunnable(Robot.Direction direction){
+            this.sensorDirection=direction;
+        }
+
+        @Override
+        public void run() {
+            while(true) {
+                try {
+                    Thread.sleep(4000);
+                    makeSensorRed(sensorDirection);
+                    Thread.sleep(2000);
+                    makeSensorGreen(sensorDirection);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                    makeSensorGreen(sensorDirection);
+                    return;
+                }
             }
-        });
-    }
+        }
 
-    public static void makeSensorRed(Robot.Direction mountedDirection) {
+        private void makeSensorGreen(Robot.Direction direction) {
+            switch (direction){
+                case FORWARD:
+                    threadHandler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            forwardSensorLight.setImageDrawable(getDrawable(R.drawable.green_circle));
+                        }
+                    });
+                    break;
+                case LEFT:
+                    threadHandler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            leftSensorLight.setImageDrawable(getDrawable(R.drawable.green_circle));
+                        }
+                    });
+                    break;
+                case RIGHT:
+                    threadHandler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            rightSensorLight.setImageDrawable(getDrawable(R.drawable.green_circle));
+                        }
+                    });
+                    break;
+                case BACKWARD:
+                    threadHandler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            backwardSensorLight.setImageDrawable(getDrawable(R.drawable.green_circle));
+                        }
+                    });
+                    break;
+            }
+        }
+
+        private void makeSensorRed(Robot.Direction direction) {
+            switch (direction){
+                case FORWARD:
+                    threadHandler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            forwardSensorLight.setImageDrawable(getDrawable(R.drawable.red_circle));
+                        }
+                    });
+                    break;
+                case LEFT:
+                    threadHandler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            leftSensorLight.setImageDrawable(getDrawable(R.drawable.red_circle));
+                        }
+                    });
+                    break;
+                case RIGHT:
+                    threadHandler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            rightSensorLight.setImageDrawable(getDrawable(R.drawable.red_circle));
+                        }
+                    });
+                    break;
+                case BACKWARD:
+                    threadHandler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            backwardSensorLight.setImageDrawable(getDrawable(R.drawable.red_circle));
+                        }
+                    });
+                    break;
+            }
+        }
     }
 
 

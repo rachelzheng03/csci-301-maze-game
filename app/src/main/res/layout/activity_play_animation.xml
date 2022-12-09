@@ -118,7 +118,7 @@
             android:id="@+id/forwardSensorLight"
             android:layout_width="20dp"
             android:layout_height="20dp"
-            app:srcCompat="@drawable/red_circle" />
+            app:srcCompat="@drawable/green_circle" />
 
         <TextView
             android:id="@+id/leftSensorText"
@@ -132,7 +132,7 @@
             android:id="@+id/leftSensorLight"
             android:layout_width="20dp"
             android:layout_height="20dp"
-            app:srcCompat="@drawable/red_circle" />
+            app:srcCompat="@drawable/green_circle" />
 
         <TextView
             android:id="@+id/rightSensorText"
@@ -146,7 +146,7 @@
             android:id="@+id/rightSensorLight"
             android:layout_width="20dp"
             android:layout_height="20dp"
-            app:srcCompat="@drawable/red_circle" />
+            app:srcCompat="@drawable/green_circle" />
 
         <TextView
             android:id="@+id/backwardSensorText"
@@ -160,7 +160,7 @@
             android:id="@+id/backwardSensorLight"
             android:layout_width="20dp"
             android:layout_height="20dp"
-            app:srcCompat="@drawable/red_circle" />
+            app:srcCompat="@drawable/green_circle" />
 
     </LinearLayout>
 
