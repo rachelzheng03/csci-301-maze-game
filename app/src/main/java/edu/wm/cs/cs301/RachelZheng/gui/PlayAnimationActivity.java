@@ -35,6 +35,7 @@ public class PlayAnimationActivity extends AppCompatActivity {
     private TextView remainingBattery;
     private ImageView playButton;
     private Boolean isPaused; //true if animation is paused, false otherwise
+    private ImageView forwardSensorLight;
 
     private ReliableRobot reliableRobot;
     private UnreliableRobot unreliableRobot;
@@ -196,6 +197,8 @@ public class PlayAnimationActivity extends AppCompatActivity {
      * switch to winning state and pass along info for total path length, shortest path length, and energy consumption
      */
     private void switchToWinning() {
+        stopRobotDriver();
+        stopFailureAndRepairProcess(sensorState);
         Intent intent=new Intent(this, WinningActivity.class);
         intent.putExtra(TOTAL_PATH_LENGTH, totalPathLength);
         intent.putExtra(SHORTEST_PATH_LENGTH, shortestPathLength);
@@ -207,6 +210,7 @@ public class PlayAnimationActivity extends AppCompatActivity {
      * switch to losing state and pass along info for total path length, shortest path length, and energy consumption
      */
     private void switchToLosing(String reasonForLoss){
+        stopRobotDriver();
         Intent intent=new Intent(this, LosingActivity.class);
         intent.putExtra(TOTAL_PATH_LENGTH, totalPathLength);
         intent.putExtra(SHORTEST_PATH_LENGTH, shortestPathLength);
@@ -299,20 +303,21 @@ public class PlayAnimationActivity extends AppCompatActivity {
      */
     private void startRobotDriver() {
         Log.v(TAG+"startRobotDriver()", "inside startRobotDriver");
-        threadHandler.postDelayed(robotDriverRunnable, 1000);
+        threadHandler.postDelayed(robotDriverRunnable, 500);
     }
 
     /**
      * stops solving maze animation
      */
     private void stopRobotDriver(){
-        Log.v(TAG+"startRobotDriver()", "inside stopRobotDriver");
+        Log.v(TAG+"stopRobotDriver()", "inside stopRobotDriver");
         threadHandler.removeCallbacks(robotDriverRunnable);
     }
 
     private Runnable robotDriverRunnable = new Runnable() {
         @Override
         public void run() {
+            Log.v(TAG, "starting run for animation");
             if(!robot.isAtExit()) {
                 try {
                     robotDriver.drive1Step2Exit();
@@ -321,12 +326,19 @@ public class PlayAnimationActivity extends AppCompatActivity {
                 }
             }
             else if (robot.canSeeThroughTheExitIntoEternity(Robot.Direction.FORWARD)){
-
+                robot.move(1);
+                switchToWinning();
+                return;
             }
             else{
-
+                try {
+                    robotDriver.drive1Step2Exit();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
             }
-            threadHandler.postDelayed(this, 1000);
+            Log.v(TAG, "starting next step in run for animation");
+            threadHandler.postDelayed(this, 5000);
         }
     };
 
@@ -348,14 +360,57 @@ public class PlayAnimationActivity extends AppCompatActivity {
                 break;
             case "Shaky":
                 robot.startFailureAndRepairProcess(Robot.Direction.FORWARD, 4,2);
+                SystemClock.sleep(1300);
                 robot.startFailureAndRepairProcess(Robot.Direction.LEFT,4,2);
+                SystemClock.sleep(1300);
                 robot.startFailureAndRepairProcess(Robot.Direction.RIGHT, 4, 2);
+                SystemClock.sleep(1300);
                 robot.startFailureAndRepairProcess(Robot.Direction.BACKWARD, 4,2);
                 break;
             default:
                 Log.w(TAG+"setRobot()", "sensor state received is invalid");
         }
     }
+
+    /**
+     * stops the failure and repair process for relevant sensors based on the robot configuration the user chose
+     * @param sensorState
+     */
+    private void stopFailureAndRepairProcess(String sensorState){
+        switch (sensorState){
+            case "Mediocre":
+                robot.stopFailureAndRepairProcess(Robot.Direction.LEFT);
+                robot.stopFailureAndRepairProcess(Robot.Direction.RIGHT);
+                break;
+            case "SoSo" :
+                robot.stopFailureAndRepairProcess(Robot.Direction.FORWARD);
+                robot.stopFailureAndRepairProcess(Robot.Direction.BACKWARD);
+                break;
+            case "Shaky":
+                robot.stopFailureAndRepairProcess(Robot.Direction.FORWARD);
+                robot.stopFailureAndRepairProcess(Robot.Direction.LEFT);
+                robot.stopFailureAndRepairProcess(Robot.Direction.RIGHT);
+                robot.stopFailureAndRepairProcess(Robot.Direction.BACKWARD);
+                break;
+            default:
+                Log.w(TAG+"setRobot()", "sensor state received is invalid");
+        }
+    }
+
+    public static void makeSensorGreen(Robot.Direction mountedDirection) {
+        Handler staticHandler=new Handler(Looper.getMainLooper());
+        staticHandler.post(new Runnable() {
+            @Override
+            public void run() {
+
+            }
+        });
+    }
+
+    public static void makeSensorRed(Robot.Direction mountedDirection) {
+    }
+
+
 
     /**
      * Initializes the drawer for the first person view
@@ -575,7 +630,7 @@ public class PlayAnimationActivity extends AppCompatActivity {
         // because choice of direction values are more limited.
         cd = CardinalDirection.getDirection(angle);
         logPosition(); // debugging
-        drawHintIfNecessary();
+        //drawHintIfNecessary();
 
     }
 
@@ -602,7 +657,7 @@ public class PlayAnimationActivity extends AppCompatActivity {
         int[] tmpDxDy = cd.getDxDyDirection();
         setCurrentPosition(px + dir*tmpDxDy[0], py + dir*tmpDxDy[1]) ;
         logPosition(); // debugging
-        drawHintIfNecessary();
+        //drawHintIfNecessary();
     }
 
     /**

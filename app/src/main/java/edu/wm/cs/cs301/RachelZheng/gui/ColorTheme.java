@@ -3,10 +3,7 @@ package edu.wm.cs.cs301.RachelZheng.gui;
 import android.graphics.Color;
 import android.util.Log;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
-import edu.wm.cs.cs301.RachelZheng.R;
 
 /**
  * This class encapsulates the selection of colors for the game.
@@ -250,7 +247,6 @@ public class ColorTheme {
 		 */
 		@Override
 		Color getColor(MazeColors color, float percentToExit) {
-			Log.v("ColorTheme", "advanced");
 			Color result = (MazeColors.BACKGROUND_TOP == color)?
 					blend(yellowWM, goldWM, percentToExit) :
 						blend(Color.valueOf(Color.LTGRAY), greenWM, percentToExit);

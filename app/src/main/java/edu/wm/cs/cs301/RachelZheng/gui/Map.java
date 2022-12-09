@@ -184,7 +184,7 @@ public class Map {
 		final int mazeHeight = maze.getHeight() ;
 
 		panel.setColor(ColorTheme.getColor(MazeColors.MAP_DEFAULT).toArgb());
-		panel.setLineThickness(4);
+		panel.setLineThickness(3);
 
 		// note: 1/2 of width and height is the center of the screen
 		// the whole map is centered at the current position
@@ -216,7 +216,7 @@ public class Map {
 			}
 
 		if (showSolution) {
-			panel.setLineThickness(3);
+			panel.setLineThickness(2);
 			drawSolution(panel, offsetX, offsetY, px, py) ;
 		}
 		panel.setLineThickness(0);

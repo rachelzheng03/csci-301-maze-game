@@ -3,6 +3,8 @@
  */
 package edu.wm.cs.cs301.RachelZheng.gui;
 
+import android.util.Log;
+
 import edu.wm.cs.cs301.RachelZheng.generation.CardinalDirection;
 
 /**
@@ -23,6 +25,7 @@ public class UnreliableSensor extends ReliableSensor implements Runnable {
 	private int meanTimeToRepair;
 	private Thread operationalState;
 	private boolean startedFRP; // is true if startFailureAndRepairProcess has been called. is false otherwise
+	private static final String TAG="UnreliableSensor";
 
 	public UnreliableSensor() {
 		maze=null;
@@ -45,11 +48,13 @@ public class UnreliableSensor extends ReliableSensor implements Runnable {
 				Thread.sleep(meanTimeBetweenFailures*1000);
 				//fail sensor
 				operational=false;
-				System.out.println(operational+" "+" "+mountedDirection);
+				PlayAnimationActivity.makeSensorRed(mountedDirection);
+				Log.v(TAG, operational+" "+" "+mountedDirection);
 				Thread.sleep(meanTimeToRepair*1000);
 				//sensor repaired
 				operational=true;
-				System.out.println(operational+" "+" "+mountedDirection);
+				PlayAnimationActivity.makeSensorGreen(mountedDirection);
+				Log.v(TAG, operational+" "+" "+mountedDirection);
 			}
 		} catch (InterruptedException e) {
 			// TODO: handle exception
@@ -77,7 +82,7 @@ public class UnreliableSensor extends ReliableSensor implements Runnable {
 		if(!startedFRP)
 			throw new UnsupportedOperationException("Failure and repair process has not been started. There is nothing to stop.");
 		//stop thread
-		System.out.println("start stop " + mountedDirection);
+		Log.v(TAG,"start stop " + mountedDirection);
 		operationalState.interrupt();
 	}
 

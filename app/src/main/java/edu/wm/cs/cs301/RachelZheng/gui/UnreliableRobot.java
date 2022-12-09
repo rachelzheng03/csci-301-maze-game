@@ -3,6 +3,8 @@
  */
 package edu.wm.cs.cs301.RachelZheng.gui;
 
+import android.util.Log;
+
 /**
  * Responsibilities:
  * 1)Rotate, move, jump
@@ -44,6 +46,7 @@ public class UnreliableRobot extends ReliableRobot{
 
 	public void startFailureAndRepairProcess(Direction direction, int meanTimeBetweenFailures, int meanTimeToRepair)
 			throws UnsupportedOperationException {
+		Log.v("UnreliableRobot", "starting failure and repair process for "+direction+" sensor");
 		// TODO Auto-generated method stub
 		switch (direction) {
 		case FORWARD:

@@ -61,7 +61,6 @@ public class MazePanel extends View implements P7PanelF22 {
     @Override
     public void addBackground(float percentToExit) {
         Log.v("MazePanel", "adding background");
-        Log.v("MazePanel",   "stroke width: "+ paint.getStrokeWidth());
         paint.setColor(ColorTheme.getColor(ColorTheme.MazeColors.BACKGROUND_TOP,percentToExit).toArgb());
         addFilledRectangle(0, 0, Constants.VIEW_WIDTH, Constants.VIEW_HEIGHT/2);
         paint.setColor(ColorTheme.getColor(ColorTheme.MazeColors.BACKGROUND_BOTTOM,percentToExit).toArgb());
