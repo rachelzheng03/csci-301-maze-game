@@ -34,13 +34,13 @@ public class PlayAnimationActivity extends AppCompatActivity {
 
     private TextView remainingBattery;
     private ImageView playButton;
-    private Boolean isPaused;
+    private Boolean isPaused; //true if animation is paused, false otherwise
 
     private ReliableRobot reliableRobot;
     private UnreliableRobot unreliableRobot;
     private Robot robot;
     private RobotDriver robotDriver;
-    private String sensorState;
+    private String sensorState; //determines which sensors are reliable/unreliable
     private Handler threadHandler;
 
     /**
@@ -285,15 +285,26 @@ public class PlayAnimationActivity extends AppCompatActivity {
             // else: dry-run without graphics, most likely for testing purposes
             printWarning();
         }
-        isPaused=false;
+        isPaused=false; //animation starts off not paused
+
+        //start failure and repair process for relevant sensors
+        startFailureRepairProcess(sensorState);
+
+
         startRobotDriver();
     }
 
+    /**
+     * starts solving maze animation
+     */
     private void startRobotDriver() {
         Log.v(TAG+"startRobotDriver()", "inside startRobotDriver");
         threadHandler.postDelayed(robotDriverRunnable, 1000);
     }
 
+    /**
+     * stops solving maze animation
+     */
     private void stopRobotDriver(){
         Log.v(TAG+"startRobotDriver()", "inside stopRobotDriver");
         threadHandler.removeCallbacks(robotDriverRunnable);
@@ -312,12 +323,17 @@ public class PlayAnimationActivity extends AppCompatActivity {
             else if (robot.canSeeThroughTheExitIntoEternity(Robot.Direction.FORWARD)){
 
             }
+            else{
+
+            }
             threadHandler.postDelayed(this, 1000);
         }
     };
 
-
-
+    /**
+     * starts the failure and repair process for relevant sensors based on the robot configuration the user chose
+     * @param sensorState
+     */
     private void startFailureRepairProcess(String sensorState){
         switch (sensorState){
             case "Mediocre":
