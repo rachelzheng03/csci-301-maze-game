@@ -365,12 +365,16 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
      */
     private void setProgressOnScreen() {
         Handler threadHandler = new Handler(Looper.getMainLooper());
-        threadHandler.post(new Runnable() {
-            @Override
-            public void run() {
-                progressText.setText(getProgress()+"%");                    }
-        });
+        threadHandler.post(progressTextRunnable);
     }
+
+    private Runnable progressTextRunnable=new Runnable() {
+        @Override
+        public void run() {
+            progressText.setText(getProgress()+"%");
+        }
+    };
+
 
     /**
      * @return the current level of progress that has been made so far, {@literal 0 <= value <= 100}

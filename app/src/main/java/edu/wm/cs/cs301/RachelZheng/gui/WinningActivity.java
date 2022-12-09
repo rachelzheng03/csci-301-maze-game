@@ -24,9 +24,10 @@ public class WinningActivity extends AppCompatActivity {
 
         // get total path length, shortest path length, and energy consumption from intent
         Intent intent=getIntent();
+        System.out.println(intent.getComponent().getClassName());
         int tpl=intent.getIntExtra(TOTAL_PATH_LENGTH,0);
         int spl=intent.getIntExtra(SHORTEST_PATH_LENGTH, 0);
-        int ec= intent.getIntExtra(ENERGY_CONSUMPTION, 0);
+        float ec= intent.getFloatExtra(ENERGY_CONSUMPTION, 0);
 
         //show total path length, shortest path length, and energy consumption on screen
         setContentView(R.layout.activity_winning);

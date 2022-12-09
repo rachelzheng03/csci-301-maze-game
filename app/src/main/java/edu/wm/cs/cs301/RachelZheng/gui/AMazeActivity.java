@@ -147,9 +147,9 @@ public class AMazeActivity extends AppCompatActivity implements AdapterView.OnIt
         intent.putExtra(MAZE_SIZE, mazeSize);
         intent.putExtra(MAZE_ALGORITHM, mazeAlgorithm);
         intent.putExtra(MAZE_ROOMS, rooms);
-        //intent.putExtra(SEED, seed);
+        intent.putExtra(SEED, seed);
         //for testing:
-        intent.putExtra(SEED, 86422);
+        //intent.putExtra(SEED, 86422);
         startActivity(intent);
     }
 

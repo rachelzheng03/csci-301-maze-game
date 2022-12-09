@@ -36,7 +36,8 @@ public class PlayAnimationActivity extends AppCompatActivity {
     private static final String TAG="PlayAnimation: ";
     static int totalPathLength;
     int shortestPathLength;
-    private static int battery;
+
+    String reasonForLoss;
 
     private ImageView playButton;
     private Boolean isPaused; //true if animation is paused, false otherwise
@@ -125,7 +126,6 @@ public class PlayAnimationActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_play_animation);
 
-        battery=3500;
         GeneratingActivity.Singleton mazeSingleton= GeneratingActivity.Singleton.getInstance();
         setMaze(mazeSingleton.maze);
         energyBar=findViewById(R.id.energyBar);
@@ -136,6 +136,7 @@ public class PlayAnimationActivity extends AppCompatActivity {
         leftSensorLight=findViewById(R.id.leftSensorLight);
         rightSensorLight=findViewById(R.id.rightSensorLight);
         backwardSensorLight=findViewById(R.id.backwardSensorLight);
+        shortestPathLength=maze.getDistanceToExit(maze.getStartingPosition()[0], maze.getStartingPosition()[1]);
 
 
         //robot and driver configurations
@@ -219,8 +220,9 @@ public class PlayAnimationActivity extends AppCompatActivity {
         stopRobotDriver();
         stopFailureAndRepairProcess(sensorState);
         Intent intent=new Intent(this, WinningActivity.class);
-        intent.putExtra(TOTAL_PATH_LENGTH, totalPathLength);
+        intent.putExtra(TOTAL_PATH_LENGTH, robotDriver.getPathLength());
         intent.putExtra(SHORTEST_PATH_LENGTH, shortestPathLength);
+        Log.v(TAG, "energy consumption"+robotDriver.getEnergyConsumption());
         intent.putExtra(ENERGY_CONSUMPTION, robotDriver.getEnergyConsumption());
         startActivity(intent);
     }
@@ -230,8 +232,9 @@ public class PlayAnimationActivity extends AppCompatActivity {
      */
     private void switchToLosing(String reasonForLoss){
         stopRobotDriver();
+        stopFailureAndRepairProcess(sensorState);
         Intent intent=new Intent(this, LosingActivity.class);
-        intent.putExtra(TOTAL_PATH_LENGTH, totalPathLength);
+        intent.putExtra(TOTAL_PATH_LENGTH, robotDriver.getPathLength());
         intent.putExtra(SHORTEST_PATH_LENGTH, shortestPathLength);
         intent.putExtra(ENERGY_CONSUMPTION, robotDriver.getEnergyConsumption());
         intent.putExtra(REASON_FOR_LOSS, reasonForLoss);
@@ -379,19 +382,28 @@ public class PlayAnimationActivity extends AppCompatActivity {
                     updateEnergyBar();
                 } catch (Exception e) {
                     e.printStackTrace();
-                    switchToLosing("battery");
+                    if (robot.getBatteryLevel()<0)
+                        switchToLosing("battery");
+                    else{
+                        switchToLosing("crash");
+                    }
                     return;
                 }
             }
             //if at exit, turn to face the exit
             else {
                 try {
-                    if (robotDriver.drive2Exit())
+                    if (robotDriver.drive2Exit()) {
                         updateEnergyBar();
-                        facingExit=true;
+                        facingExit = true;
+                    }
                 } catch (Exception e) {
                     e.printStackTrace();
-                    switchToLosing("battery");
+                    if (robot.getBatteryLevel()<0)
+                        switchToLosing("battery");
+                    else{
+                        switchToLosing("crash");
+                    }
                     return;
                 }
             }
@@ -406,9 +418,7 @@ public class PlayAnimationActivity extends AppCompatActivity {
         energyHandler.post(new Runnable() {
             @Override
             public void run() {
-                Log.v(TAG, "updateEnergyBar - run()");
                 int progress = (int) ((robot.getBatteryLevel()/3500)*100);
-                System.out.println(progress);
                 energyBar.setProgress(progress);
             }
         });

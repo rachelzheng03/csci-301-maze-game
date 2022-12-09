@@ -1,6 +1,7 @@
 package edu.wm.cs.cs301.RachelZheng.gui;
 
 import static edu.wm.cs.cs301.RachelZheng.gui.PlayAnimationActivity.ENERGY_CONSUMPTION;
+import static edu.wm.cs.cs301.RachelZheng.gui.PlayManuallyActivity.REASON_FOR_LOSS;
 import static edu.wm.cs.cs301.RachelZheng.gui.PlayManuallyActivity.SHORTEST_PATH_LENGTH;
 import static edu.wm.cs.cs301.RachelZheng.gui.PlayManuallyActivity.TOTAL_PATH_LENGTH;
 
@@ -30,8 +31,8 @@ public class LosingActivity extends AppCompatActivity {
         Intent intent=getIntent();
         int tpl=intent.getIntExtra(TOTAL_PATH_LENGTH,0);
         int spl=intent.getIntExtra(SHORTEST_PATH_LENGTH, 0);
-        int ec= intent.getIntExtra(ENERGY_CONSUMPTION, 0);
-        reasonForLoss="crash";
+        float ec= intent.getFloatExtra(ENERGY_CONSUMPTION, 0);
+        String reasonForLoss = intent.getStringExtra(REASON_FOR_LOSS);
 
         //show total path length, shortest path length, and energy consumption on screen
         totalPathLength=findViewById(R.id.totalpathlength);
