@@ -80,7 +80,7 @@
         android:id="@+id/relativeLayout"
         android:layout_width="220dp"
         android:layout_height="160dp"
-        android:layout_marginBottom="48dp"
+        android:layout_marginBottom="128dp"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -148,33 +148,29 @@
 
     <Button
         android:id="@+id/ZoomIn"
-        android:layout_width="80dp"
+        android:layout_width="70dp"
         android:layout_height="60dp"
         android:layout_marginBottom="12dp"
-        android:insetTop="8dp"
-        android:insetBottom="8dp"
         android:onClick="clickZoomIn"
         android:text="@string/zoom_in"
         android:textColor="#FFFFFF"
-        android:textSize="13sp"
+        android:textSize="24sp"
         app:iconPadding="0dp"
         app:layout_constraintBottom_toTopOf="@+id/mapView"
         app:layout_constraintEnd_toStartOf="@id/ZoomOut"
-        app:layout_constraintHorizontal_bias="0.785"
+        app:layout_constraintHorizontal_bias="0.617"
         app:layout_constraintStart_toStartOf="parent" />
 
     <Button
         android:id="@+id/ZoomOut"
-        android:layout_width="80dp"
+        android:layout_width="70dp"
         android:layout_height="60dp"
         android:layout_marginEnd="108dp"
         android:layout_marginBottom="12dp"
-        android:insetTop="8dp"
-        android:insetBottom="8dp"
         android:onClick="clickZoomOut"
         android:text="@string/zoom_out"
         android:textColor="#FFFFFF"
-        android:textSize="13sp"
+        android:textSize="24sp"
         app:layout_constraintBottom_toTopOf="@+id/mapView"
         app:layout_constraintEnd_toEndOf="parent" />
 

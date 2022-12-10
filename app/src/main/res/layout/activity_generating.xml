@@ -71,7 +71,7 @@
         android:layout_marginStart="10dp"
         android:layout_marginTop="50dp"
         android:layout_marginEnd="10dp"
-        android:fontFamily="serif-monospace"
+        android:fontFamily="sans-serif-smallcaps"
         android:text="@string/select_driver"
         android:textColor="@color/black"
         android:textSize="24sp"
@@ -102,7 +102,7 @@
             android:fontFamily="sans-serif-smallcaps"
             android:onClick="clickDriverButton"
             android:text="@string/manual"
-            android:textSize="16sp"
+            android:textSize="17sp"
             android:textStyle="bold"
             app:layout_constraintTop_toBottomOf="@+id/selectDriver" />
 
@@ -117,7 +117,7 @@
             android:fontFamily="sans-serif-smallcaps"
             android:onClick="clickDriverButton"
             android:text="@string/wallfollower"
-            android:textSize="16sp"
+            android:textSize="17sp"
             android:textStyle="bold"
             app:layout_constraintTop_toBottomOf="@+id/selectDriver" />
 
@@ -130,7 +130,7 @@
             android:fontFamily="sans-serif-smallcaps"
             android:onClick="clickDriverButton"
             android:text="@string/wizard"
-            android:textSize="16sp"
+            android:textSize="17sp"
             android:textStyle="bold"
             app:layout_constraintTop_toBottomOf="@+id/selectDriver" />
 
@@ -142,7 +142,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
         android:layout_marginEnd="10dp"
-        android:fontFamily="serif-monospace"
+        android:fontFamily="sans-serif-smallcaps"
         android:text="@string/select_robot_config"
         android:textColor="@color/black"
         android:textSize="24sp"
@@ -174,7 +174,7 @@
             android:fontFamily="sans-serif-smallcaps"
             android:onClick="clickRobotConfigButton"
             android:text="@string/premium"
-            android:textSize="16sp"
+            android:textSize="17sp"
             android:textStyle="bold"
             app:layout_constraintTop_toBottomOf="@+id/selectRobotSensorState" />
 
@@ -182,14 +182,14 @@
             android:id="@+id/radioButtonMediocre"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="15dp"
+            android:layout_marginLeft="13dp"
             android:layout_marginTop="4dp"
-            android:layout_marginRight="15dp"
+            android:layout_marginRight="13dp"
             android:buttonTint="@color/black"
             android:fontFamily="sans-serif-smallcaps"
             android:onClick="clickRobotConfigButton"
             android:text="@string/mediocre"
-            android:textSize="16sp"
+            android:textSize="17sp"
             android:textStyle="bold"
             app:layout_constraintTop_toBottomOf="@+id/selectRobotSensorState" />
 
@@ -198,12 +198,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:layout_marginEnd="15dp"
+            android:layout_marginEnd="13dp"
             android:buttonTint="@color/black"
             android:fontFamily="sans-serif-smallcaps"
             android:onClick="clickRobotConfigButton"
             android:text="@string/soso"
-            android:textSize="16sp"
+            android:textSize="17sp"
             android:textStyle="bold"
             app:layout_constraintTop_toBottomOf="@+id/selectRobotSensorState" />
 
@@ -217,7 +217,7 @@
             android:onClick="clickRobotConfigButton"
             android:text="@string/shaky"
             android:textColor="@color/black"
-            android:textSize="16sp"
+            android:textSize="17sp"
             android:textStyle="bold"
             app:layout_constraintTop_toBottomOf="@+id/selectRobotSensorState" />
 

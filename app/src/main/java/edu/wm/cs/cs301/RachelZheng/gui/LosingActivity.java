@@ -42,14 +42,14 @@ public class LosingActivity extends AppCompatActivity {
         shortestPathLength.setText("Shortest Path Length: "+spl);
         energyConsumption=findViewById(R.id.energyconsumed);
         energyConsumption.setText("Total Energy Consumption: "+ec);
-        if (reasonForLoss.equals("crash")){
-            imageView=findViewById(R.id.losingImage);
-            imageView.setVisibility(View.VISIBLE);
-        }
-        else{
-            imageView=findViewById(R.id.losingImage2);
-            imageView.setVisibility(View.VISIBLE);
-        }
+//        if (reasonForLoss.equals("crash")){
+//            imageView=findViewById(R.id.losingImage);
+//            imageView.setVisibility(View.VISIBLE);
+//        }
+//        else{
+//            imageView=findViewById(R.id.losingImage2);
+//            imageView.setVisibility(View.VISIBLE);
+//        }
     }
 
     @Override
