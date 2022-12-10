@@ -10,6 +10,7 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
+import android.graphics.Typeface;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.View;
@@ -36,6 +37,30 @@ public class MazePanel extends View implements P7PanelF22 {
         Log.v("MazePanel-onDraw", "width="+String.valueOf(getWidth()));
         Log.v("MazePanel-onDraw", "height="+String.valueOf(getHeight()));
         assert(canvas!=null);
+
+//        paint.setColor(Color.WHITE);
+//        addFilledOval(347,46,172,172);
+//        paint.setColor(Color.parseColor("#115740"));
+//        //south arm
+//        addFilledPolygon(new int[]{433,433,425}, new int[]{130,180,130}, 3);
+//        addPolygon(new int[]{433,433,441}, new int[]{130,180,130}, 3);
+//
+//        //north arm
+//        addFilledPolygon(new int[]{433,433,441}, new int[]{130,80,130}, 3);
+//        addPolygon(new int[]{433,433,425}, new int[]{130,80,130}, 3);
+//
+//        //east arm
+//        addFilledPolygon(new int[]{433,483,433}, new int[]{130,130,138}, 3);
+//        addPolygon(new int[]{433,483,433}, new int[]{130,130,122}, 3);
+//
+//        addFilledPolygon(new int[]{433,383,433}, new int[]{130,130,122}, 3);
+//        addPolygon(new int[]{433,383,433}, new int[]{130,130,138}, 3);
+//        paint.setColor(Color.BLACK);
+//        addMarker(422,70,"N");
+//        addMarker(424, 210,"S");
+//        addMarker(345,145,"W");
+//        addMarker(493, 142, "E");
+
         canvas.drawBitmap(bitmap, 0, 0, paint);
 
     }
@@ -110,6 +135,7 @@ public class MazePanel extends View implements P7PanelF22 {
         polygonPath.close();
         paint.setStyle(Paint.Style.STROKE);
         internalCanvas.drawPath(polygonPath, paint);
+        paint.setStyle(Paint.Style.FILL);
     }
 
     @Override
@@ -131,6 +157,8 @@ public class MazePanel extends View implements P7PanelF22 {
 
     @Override
     public void addMarker(float x, float y, String str) {
+        paint.setTextSize(36);
+        paint.setTypeface(Typeface.SERIF);
         internalCanvas.drawText(str, x, y, paint);
     }
 

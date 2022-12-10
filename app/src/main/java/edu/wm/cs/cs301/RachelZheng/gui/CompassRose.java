@@ -19,18 +19,10 @@ public class CompassRose {
     private static final float MAIN_LENGTH = 1.0f;
     private static final float MAIN_WIDTH = 0.2f;
 
-    // fixed configuration for circle surrounding arms
-    private static final int CIRCLE_BORDER = 2;
+    // fixed configuration for circle radius
+    private static final int BACKGROUND_CIRCLE_RADIUS = 86;
 
-    // The scaler of the rose.
-    // The bordering circle will be this portion of the component dimensions.
-    private double scaler;
-
-    // The radius for the marker positions (N/E/S/W), or NaN for no markers.
-    // A value greater than one
-    // will position the markers outside of the bordering circle.
-    // Current default setting in default constructor is 1.7
-    private double markerRadius;
+	private static final int INNER_CIRCLE_RADIUS = 40;
 
     // (x,y) coordinates of center point on overall area
     private int centerX; // x coordinate of center point
@@ -42,30 +34,17 @@ public class CompassRose {
      * Construct a compass rose with the default settings.
      */
     public CompassRose() {
-        this(0.9, 1.7);
+
     }
 
-    /**
-     * Construct a compass rose with the specified settings.
-     *
-     * @param scaler        The scaler of the rose.  The bordering circle will be this portion of the component dimensions.
-     * @param markerRadius  The radius for the marker positions (N/E/S/W), or NaN for no markers.  A value greater than one
-     *                      will position the markers outside of the bordering circle.
-     */
-    public CompassRose(double scaler, double markerRadius) {
-        this.scaler = scaler;
-        this.markerRadius = markerRadius;
-    }
     /**
      * Sets the center position for the compass rose and its size
      * @param x The x coordinate of the center point
      * @param y The x coordinate of the center point
-     * @param size The size of the compass rose
      */
-    public void setPositionAndSize(int x, int y, int size) {
+    public void setPositionAndSize(int x, int y) {
     	centerX = x;
     	centerY = y;
-    	this.size = size;
     }
     /**
      * Set the current direction such that it can
@@ -92,13 +71,8 @@ public class CompassRose {
         */
 
         // Determine the dimensions for the visualization
-        int width = (int) (2*size);
-        final int armLength = (int) (width * MAIN_LENGTH / 2);
-        final int armWidth = (int) (width * MAIN_WIDTH / 2);
-
-        // Set rendering hints to adjust quality of rendering
-        //g2.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
-        //g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        final int armLength = 40;
+        final int armWidth = 8;
 
         /*
          * The compass rose is drawn from several components,
@@ -110,7 +84,7 @@ public class CompassRose {
         drawBackground(panel);
         drawArms(panel, armLength, armWidth);
         //drawBorderCircle(panel, width); // note: not currently visible due to color settings
-        //drawDirectionMarker(panel, width);
+        drawDirectionMarker(panel);
     }
 
     /**
@@ -149,12 +123,12 @@ public class CompassRose {
 		// color setting hard coded as white
 		panel.setColor(ColorTheme.getColor(MazeColors.COMPASSROSE_BACKGROUND).toArgb());
 		// determine x,y coordinates for oval
-		final int x = centerX-2*size;
-		final int y = centerY-2*size;
-		System.out.println("centerX: "+centerX+ " center Y: "+centerY+"size:"+size);
+		final int x = centerX-BACKGROUND_CIRCLE_RADIUS;
+
+		final int y = centerY-BACKGROUND_CIRCLE_RADIUS;
 		// determine width and height of oval
 		// for a circle both are same, so one variable suffices
-		final int w = 4 * size;// - 2 * CIRCLE_BORDER;
+		final int w = 2 * BACKGROUND_CIRCLE_RADIUS;// - 2 * CIRCLE_BORDER;
         panel.addFilledOval(x,y,w,w);
 	}
 
@@ -228,91 +202,41 @@ public class CompassRose {
 	}
 
 	/**
-	 * Draws a circle surrounding the compass rose in two colors,
-	 * partly shaded, partly highlighted.
-	 * @param panel the custom view object to draw on
-	 * @param width
+	 * Draw the letters N, E, S, W for directions on the compass rose.
+	 * N is always towards the top. The current direction is highlighted
+	 * by using a different color for that letter.
+	 * @param panel The custom view object to draw on
 	 */
-	private void drawBorderCircle(MazePanel panel, int width) {
-		// determine x,y coordinates for arc
-		final int x = centerX - width / 2 + CIRCLE_BORDER;
-		final int y = centerY - width / 2 + CIRCLE_BORDER;
-		// determine width and height for arc,
-		// symmetric so both are same
-		// only one variable is needed
-		final int w = width - 2 * CIRCLE_BORDER;
-		// draw both arcs
-		panel.setColor(ColorTheme.getColor(MazeColors.COMPASSROSE_CIRCLE_SHADE).toArgb());
-        panel.addArc(x, y, w, w, 45, 180);
-        panel.setColor(ColorTheme.getColor(MazeColors.COMPASSROSE_CIRCLE_HIGHLIGHT).toArgb());
-        panel.addArc(x, y, w, w, 180 + 45, 180);
-	}
+	private void drawDirectionMarker(MazePanel panel) {
 
-//	/**
-//	 * Draw the letters N, E, S, W for directions on the compass rose.
-//	 * N is always towards the top. The current direction is highlighted
-//	 * by using a different color for that letter.
-//	 * @param panel The custom view object to draw on
-//	 * @param width Used to calculate the offset from the center for each letter
-//	 */
-//	private void drawDirectionMarker(MazePanel panel, int width) {
-//		// catch special cases where drawing is not possible
-//		if (Double.isNaN(markerRadius))
-//			return;
-//
-//		// determine offset from center for position of each string
-//		// the overall arrangement is symmetric so each letter is
-//		// the same distance away from the center of the compass rose
-//		int offset = (int) (width * markerRadius / 2);
-//
-//		/* version with color highlighting but stable orientation
-//		 * so North is always on top, highlight the current direction.
-//		 * Highlighting with MarkerColor
-//		 * use gold as color for others
-//		 */
-//		// WARNING: north south confusion
-//		// currendDir South is going upward on the map
-//		panel.setColor((CardinalDirection.South == currentDir) ?
-//				ColorTheme.getColor(MazeColors.COMPASSROSE_MARKER_COLOR_CURRENTDIRECTION).toArgb() :
-//					ColorTheme.getColor(MazeColors.COMPASSROSE_MARKER_COLOR_DEFAULT).toArgb());
-//		drawMarker(g2, centerX, centerY - offset, "N");
-//
-//		panel.setColor((CardinalDirection.East == currentDir) ?
-//				ColorTheme.getColor(MazeColors.COMPASSROSE_MARKER_COLOR_CURRENTDIRECTION).toArgb() :
-//					ColorTheme.getColor(MazeColors.COMPASSROSE_MARKER_COLOR_DEFAULT).toArgb());
-//		drawMarker(g2, centerX + offset, centerY, "E");
-//
-//		// WARNING: north south confusion
-//		// currendDir North is going downwards on the map
-//		g2.setColor((CardinalDirection.North == currentDir) ?
-//				ColorTheme.getColor(MazeColors.COMPASSROSE_MARKER_COLOR_CURRENTDIRECTION) :
-//					ColorTheme.getColor(MazeColors.COMPASSROSE_MARKER_COLOR_DEFAULT));
-//		drawMarker(g2, centerX, centerY + offset, "S");
-//
-//		g2.setColor((CardinalDirection.West == currentDir) ?
-//				ColorTheme.getColor(MazeColors.COMPASSROSE_MARKER_COLOR_CURRENTDIRECTION) :
-//					ColorTheme.getColor(MazeColors.COMPASSROSE_MARKER_COLOR_DEFAULT));
-//		drawMarker(g2, centerX - offset, centerY, "W");
-//
-//	}
-//
-//	/**
-//	 * Draws the given string at the given coordinates.
-//	 * It uses the field markerFont to determine the font.
-//	 * @param panel the custom view object to draw on
-//	 * @param x The x coordinate where to draw
-//	 * @param y The y coordinate where to draw
-//	 * @param str The string to draw
-//	 */
-//    private void drawMarker(MazePanel panel, float x, float y, String str) {
-//        //GlyphVector gv = markerFont.createGlyphVector(g2.getFontRenderContext(), str);
-//        Rectangle2D rect = gv.getVisualBounds();
-//        // need to update x, y by half of rectangle width, height
-//        // to serve as x, y coordinates for drawing a GlyphVector
-//        x -= rect.getWidth() / 2;
-//        y += rect.getHeight() / 2;
-//
-//        g2.drawGlyphVector(gv, x, y);
-//
-//    }
+		/* version with color highlighting but stable orientation
+		 * so North is always on top, highlight the current direction.
+		 * Highlighting with MarkerColor
+		 * use gold as color for others
+		 */
+		// WARNING: north south confusion
+		// currendDir South is going upward on the map
+		panel.setColor((CardinalDirection.South == currentDir) ?
+				ColorTheme.getColor(MazeColors.COMPASSROSE_MARKER_COLOR_CURRENTDIRECTION).toArgb() :
+					ColorTheme.getColor(MazeColors.COMPASSROSE_MARKER_COLOR_DEFAULT).toArgb());
+		panel.addMarker(422,74,"N");
+
+		panel.setColor((CardinalDirection.East == currentDir) ?
+				ColorTheme.getColor(MazeColors.COMPASSROSE_MARKER_COLOR_CURRENTDIRECTION).toArgb() :
+					ColorTheme.getColor(MazeColors.COMPASSROSE_MARKER_COLOR_DEFAULT).toArgb());
+		panel.addMarker(489, 142, "E");
+
+		// WARNING: north south confusion
+		// currendDir North is going downwards on the map
+		panel.setColor((CardinalDirection.North == currentDir) ?
+				ColorTheme.getColor(MazeColors.COMPASSROSE_MARKER_COLOR_CURRENTDIRECTION).toArgb() :
+					ColorTheme.getColor(MazeColors.COMPASSROSE_MARKER_COLOR_DEFAULT).toArgb());
+		panel.addMarker(424, 206,"S");
+
+		panel.setColor((CardinalDirection.West == currentDir) ?
+				ColorTheme.getColor(MazeColors.COMPASSROSE_MARKER_COLOR_CURRENTDIRECTION).toArgb() :
+					ColorTheme.getColor(MazeColors.COMPASSROSE_MARKER_COLOR_DEFAULT).toArgb());
+		panel.addMarker(349,144,"W");
+
+	}
 }

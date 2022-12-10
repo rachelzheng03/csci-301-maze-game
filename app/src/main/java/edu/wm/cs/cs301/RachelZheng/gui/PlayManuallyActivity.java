@@ -238,9 +238,8 @@ public class PlayManuallyActivity extends AppCompatActivity {
      * for this state.
      */
     protected void startDrawer() {
-        //cr = new CompassRose();
-        //cr.setPositionAndSize(Constants.VIEW_WIDTH/2,
-                //(int)(0.1*Constants.VIEW_HEIGHT),35);
+        cr = new CompassRose();
+        cr.setPositionAndSize(Constants.VIEW_WIDTH/2, 130);
 
         firstPersonView = new FirstPersonView(Constants.VIEW_WIDTH,
                 Constants.VIEW_HEIGHT, Constants.MAP_UNIT,
@@ -523,9 +522,9 @@ public class PlayManuallyActivity extends AppCompatActivity {
             mapView.draw(panel, px, py, cd.angle(), 0, true, true) ;
         }
         else {
-            // draw compass rose
-//            cr.setCurrentDirection(cd);
-//            cr.paintComponent(panel);
+            //draw compass rose
+            cr.setCurrentDirection(cd);
+            cr.paintComponent(panel);
         }
         panel.commit();
     }
