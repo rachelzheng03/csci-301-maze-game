@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -17,11 +18,11 @@ import edu.wm.cs.cs301.RachelZheng.R;
 
 public class LosingActivity extends AppCompatActivity {
 
+    private static final String TAG = "LosingActivity:";
     TextView totalPathLength;
     TextView shortestPathLength;
     TextView energyConsumption;
     ImageView imageView;
-    String reasonForLoss;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,5 +50,13 @@ public class LosingActivity extends AppCompatActivity {
             imageView=findViewById(R.id.losingImage2);
             imageView.setVisibility(View.VISIBLE);
         }
+    }
+
+    @Override
+    public void onBackPressed()
+    {
+        Log.v(TAG, "back pressed");
+        Intent intent=new Intent(this, AMazeActivity.class);
+        startActivity(intent);
     }
 }

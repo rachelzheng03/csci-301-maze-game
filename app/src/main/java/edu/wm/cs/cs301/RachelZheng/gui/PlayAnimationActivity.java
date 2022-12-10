@@ -20,8 +20,7 @@ import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
-import android.widget.TextView;
-import android.widget.Toast;
+
 
 import edu.wm.cs.cs301.RachelZheng.R;
 import edu.wm.cs.cs301.RachelZheng.generation.CardinalDirection;
@@ -33,11 +32,10 @@ public class PlayAnimationActivity extends AppCompatActivity {
     static final String SHORTEST_PATH_LENGTH = "edu.wm.cs.cs301.RachelZheng.SHORTEST_PATH_LENGTH" ;
     static final String ENERGY_CONSUMPTION = "edu.wm.cs.cs301.RachelZheng.ENERGY_CONSUMPTION";
     static final String REASON_FOR_LOSS="edu.wm.cs.cs301.RachelZheng.REASON_FOR_LOSS";
+    static final String BACK_TO_TITLE = "edu.wm.cs.cs301.RachelZheng.BACK_TO_TITLE";
     private static final String TAG="PlayAnimation: ";
-    static int totalPathLength;
     int shortestPathLength;
 
-    String reasonForLoss;
 
     private ImageView playButton;
     private Boolean isPaused; //true if animation is paused, false otherwise
@@ -119,6 +117,7 @@ public class PlayAnimationActivity extends AppCompatActivity {
      * initial setting: false, start sets it to true.
      */
     static boolean started;
+    private boolean backIsPressed;
 
 
     @Override
@@ -137,6 +136,7 @@ public class PlayAnimationActivity extends AppCompatActivity {
         rightSensorLight=findViewById(R.id.rightSensorLight);
         backwardSensorLight=findViewById(R.id.backwardSensorLight);
         shortestPathLength=maze.getDistanceToExit(maze.getStartingPosition()[0], maze.getStartingPosition()[1]);
+        backIsPressed=false;
 
 
         //robot and driver configurations
@@ -156,7 +156,7 @@ public class PlayAnimationActivity extends AppCompatActivity {
      * @param robotState
      * @throws IllegalArgumentException
      */
-    private void setRobot(String robotState) throws IllegalArgumentException{
+    private void setRobot(String robotState){
         switch(robotState) {
             case "Premium" :
                 this.reliableRobot=new ReliableRobot();
@@ -172,7 +172,6 @@ public class PlayAnimationActivity extends AppCompatActivity {
                 break;
             default:
                 Log.w(TAG+"setRobot()", "sensor state received is invalid");
-                throw new IllegalArgumentException();
         }
 
         if(robotState.equals("Premium")) {
@@ -222,7 +221,7 @@ public class PlayAnimationActivity extends AppCompatActivity {
         Intent intent=new Intent(this, WinningActivity.class);
         intent.putExtra(TOTAL_PATH_LENGTH, robotDriver.getPathLength());
         intent.putExtra(SHORTEST_PATH_LENGTH, shortestPathLength);
-        Log.v(TAG, "energy consumption"+robotDriver.getEnergyConsumption());
+        //Log.v(TAG, "energy consumption "+robotDriver.getEnergyConsumption());
         intent.putExtra(ENERGY_CONSUMPTION, robotDriver.getEnergyConsumption());
         startActivity(intent);
     }
@@ -369,6 +368,9 @@ public class PlayAnimationActivity extends AppCompatActivity {
         @Override
         public void run() {
             Log.v(TAG, "starting run for animation");
+            if (backIsPressed){
+                return;
+            }
             //if robot is facing the exit move 1 step forward and switch to winning screen
             if (facingExit){
                 robot.move(1);
@@ -678,12 +680,6 @@ public class PlayAnimationActivity extends AppCompatActivity {
             case UP: // move forward
                 Log.v(TAG+"handleUserInput()","Move 1 step forward");
                 walk(1);
-
-                // check termination, did we leave the maze?
-                if (isOutside(px,py)) {
-                    // TODO: provide actual path length
-                    //switchToWinning();
-                }
                 break;
             case LEFT: // turn left
                 Log.v(TAG+"handleUserInput()","Turn left");
@@ -930,6 +926,16 @@ public class PlayAnimationActivity extends AppCompatActivity {
                 viewx+") y="+viewy/Constants.MAP_UNIT+" ("+viewy+") ang="+
                 angle+" dx="+dx+" dy="+dy+" "+viewdx+" "+viewdy);
                 */
+    }
+
+    @Override
+    public void onBackPressed()
+    {
+        Log.v(TAG, "back pressed");
+        backIsPressed=true;
+        stopFailureAndRepairProcess(sensorState);
+        Intent intent=new Intent(this, AMazeActivity.class);
+        startActivity(intent);
     }
 
 

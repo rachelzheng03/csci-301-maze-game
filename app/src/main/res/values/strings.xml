@@ -34,5 +34,12 @@
     <string name="slow">Slow</string>
     <string name="normal">Normal</string>
     <string name="fast">Fast</string>
+    <string name="rooms">Rooms?</string>
+    <string name="forward">Forward:</string>
+    <string name="left">Left:</string>
+    <string name="right">Right:</string>
+    <string name="backward">Backward:</string>
+    <string name="sensor_state">Sensor State:</string>
+    <string name="congratulations">Congratulations!</string>
 
 </resources>

@@ -8,12 +8,14 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.TextView;
 
 import edu.wm.cs.cs301.RachelZheng.R;
 
 public class WinningActivity extends AppCompatActivity {
 
+    private static final String TAG = "WinningActivity:";
     TextView totalPathLength;
     TextView shortestPathLength;
     TextView energyConsumption;
@@ -37,5 +39,13 @@ public class WinningActivity extends AppCompatActivity {
         shortestPathLength.setText("Shortest Path Length: "+spl);
         energyConsumption=findViewById(R.id.energyconsumed);
         energyConsumption.setText("Total Energy Consumption: "+ec);
+    }
+
+    @Override
+    public void onBackPressed()
+    {
+        Log.v(TAG, "back pressed");
+        Intent intent=new Intent(this, AMazeActivity.class);
+        startActivity(intent);
     }
 }

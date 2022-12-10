@@ -6,14 +6,12 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
-import android.widget.TextView;
 
 
 import edu.wm.cs.cs301.RachelZheng.R;
 import edu.wm.cs.cs301.RachelZheng.generation.CardinalDirection;
 import edu.wm.cs.cs301.RachelZheng.generation.Floorplan;
 import edu.wm.cs.cs301.RachelZheng.generation.Maze;
-import edu.wm.cs.cs301.RachelZheng.gui.Map;
 
 public class PlayManuallyActivity extends AppCompatActivity {
 
@@ -549,6 +547,14 @@ public class PlayManuallyActivity extends AppCompatActivity {
                 viewx+") y="+viewy/Constants.MAP_UNIT+" ("+viewy+") ang="+
                 angle+" dx="+dx+" dy="+dy+" "+viewdx+" "+viewdy);
                 */
+    }
+
+    @Override
+    public void onBackPressed()
+    {
+        Log.v("PlayManually", "back pressed");
+        Intent intent=new Intent(this, AMazeActivity.class);
+        startActivity(intent);
     }
 
 

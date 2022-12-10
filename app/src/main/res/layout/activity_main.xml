@@ -62,7 +62,7 @@
             android:textSize="25sp"
             android:textStyle="bold"
             app:layout_constraintTop_toTopOf="@+id/linearLayout"
-            tools:layout_editor_absoluteX="-16dp" />
+            />
 
         <SeekBar
             android:id="@+id/seekBar"
@@ -110,7 +110,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingTop="45dp"
-            android:text="Rooms?"
+            android:text="@string/rooms"
             android:textColor="@color/dark_red"
             android:textSize="25sp"
             android:textStyle="bold" />

@@ -20,7 +20,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import edu.wm.cs.cs301.RachelZheng.R;
-import edu.wm.cs.cs301.RachelZheng.generation.DefaultOrder;
 import edu.wm.cs.cs301.RachelZheng.generation.Factory;
 import edu.wm.cs.cs301.RachelZheng.generation.Floorplan;
 import edu.wm.cs.cs301.RachelZheng.generation.Maze;
@@ -31,6 +30,7 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
 
     static final String MAZE_DRIVER="edu.wm.cs.cs301.RachelZheng.MAZE_DRIVER";
     static final String SENSOR_STATE="edu.wm.cs.cs301.RachelZheng.SENSOR_STATE";
+    private static final String TAG = "GeneratingActivity:";
     RadioGroup radioGroupForDriver;
     RadioGroup radioGroupForRobotConfig;
     RadioButton radioButtonDriver;
@@ -132,7 +132,7 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
      * switch to playManually activity and pass information about the driver and robot sensor state
      */
     private void switchToPlayAnimation() {
-        Log.v("GeneratingActivity", "switching to playAnimation");
+        Log.v(TAG, "switching to playAnimation");
         Intent intent=new Intent(this, PlayAnimationActivity.class);
         intent.putExtra(MAZE_DRIVER, driver);
         intent.putExtra(SENSOR_STATE, robotConfiguration );
@@ -143,7 +143,7 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
      * switch to playManually activity
      */
     private void switchToPlayManually() {
-        Log.v("GeneratingActivity", "switching to playManually");
+        Log.v(TAG, "switching to playManually");
         Intent intent=new Intent(this, PlayManuallyActivity.class);
         intent.putExtra(MAZE_DRIVER, driver);
         startActivity(intent);
@@ -157,7 +157,7 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
         int radioId=radioGroupForDriver.getCheckedRadioButtonId();
         radioButtonDriver=findViewById(radioId);
         driver= (String) radioButtonDriver.getText();
-        Log.v("GeneratingActivity", "Driver: "+driver);
+        Log.v(TAG, "Driver: "+driver);
         if(progressBar.getProgress()==100) {
             if (driver.equals("Manual"))
                 switchToPlayManually();
@@ -184,7 +184,7 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
         //set robotConfiguration to value of the selected radio button
         robotConfiguration = (String) radioButtonRobotConfig.getText();
 
-        Log.v("GeneratingActivity", "Robot Sensor State: " + robotConfiguration);
+        Log.v(TAG, "Robot Sensor State: " + robotConfiguration);
 
         if (progressBar.getProgress() == 100) {
             if (driver.equals("Manual"))
@@ -238,7 +238,7 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
      * Start the maze generation.
      */
     public void start() {
-        Log.v("GeneratingActivity", "starting maze generation");
+        Log.v(TAG, "starting maze generation");
         started = true;
 
         // reset percentage for progress
@@ -268,7 +268,7 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
                 // Factory is currently busy working on another maze order
                 // current strategy: give up on this new order
                 // and let background thread proceed with last one
-                Log.v("GeneratingActivity","Factory refused order, apparently busy: mitigation strategy is to let last order proceed");
+                Log.v(TAG,"Factory refused order, apparently busy: mitigation strategy is to let last order proceed");
                 // possible alternative strategy: cancel old order, order this one
             }
         }
@@ -312,7 +312,7 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
             mazeConfig.getFloorplan().saveLogFile(Floorplan.deepedebugWallFileName);
         }
 
-        Log.v("GeneratingActivity", "maze finished building");
+        Log.v(TAG, "maze finished building");
 
         //switch to corresponding screen based on driver when maze is done building
         Handler threadHandler = new Handler(Looper.getMainLooper());
@@ -332,7 +332,6 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
                 } else {
                     Toast.makeText(getApplicationContext(), "You must select a driver and robot configuration option to continue!", Toast.LENGTH_LONG).show();
                 }
-                ;
             }
         });
 
@@ -350,11 +349,11 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
             progress = percentage;
         }
         else if (progress>=0&&progress<=donesofar) {
-            Log.v("GeneratingActivity", "progress stayed the same or regressed: " + percentage);
+            Log.v(TAG, "progress stayed the same or regressed: " + percentage);
         }
         else {
             progress = (percentage < 0) ? 0 : 100;
-            Log.v("GeneratingActivity","range violation, " + percentage + " outside 0,1,...,100 range. Used closest legit value for mitigation.");
+            Log.v(TAG,"range violation, " + percentage + " outside 0,1,...,100 range. Used closest legit value for mitigation.");
         }
         progressBar.setProgress(getProgress());
         setProgressOnScreen();
@@ -380,7 +379,7 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
      * @return the current level of progress that has been made so far, {@literal 0 <= value <= 100}
      */
     private int getProgress() {
-        Log.v("GeneratingActivity", "current progress: "+progress);
+        Log.v(TAG, "current progress: "+progress);
         return progress;
     }
 
@@ -404,11 +403,19 @@ public class GeneratingActivity extends AppCompatActivity implements Order{
         // Static method to create instance of Singleton class
         public static Singleton getInstance()
         {
-            if (single_instance == null)
+            //if (single_instance == null||needNewMaze)
                 single_instance = new Singleton();
-
             return single_instance;
         }
+    }
+
+    @Override
+    public void onBackPressed()
+    {
+        Log.v(TAG, "back pressed");
+        factory.cancel();
+        Intent intent=new Intent(this, AMazeActivity.class);
+        startActivity(intent);
     }
 
 }

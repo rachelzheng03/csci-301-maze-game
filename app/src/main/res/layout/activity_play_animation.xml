@@ -21,21 +21,19 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="ToggleButton"
+        android:layout_marginEnd="32dp"
         android:onClick="clickShowMap"
-        app:layout_constraintEnd_toStartOf="@+id/zoomIn2"
-        app:layout_constraintHorizontal_bias="0.555"
-        app:layout_constraintStart_toStartOf="parent"
+        android:text="ToggleButton"
+        app:layout_constraintEnd_toStartOf="@+id/zoomOut2"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/showMap2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="4dp"
         android:text="@string/show_map"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.121"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/toggleMap2" />
 
@@ -57,10 +55,15 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:layout_marginEnd="28dp"
+        android:clipToOutline="true"
+        android:insetLeft="10dp"
+        android:insetRight="10dp"
         android:onClick="clickZoomIn"
-        android:text="@string/zoom_in"
-        app:layout_constraintEnd_toStartOf="@+id/zoomOut2"
+        android:text="+"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toStartOf="@+id/toggleMap2"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <Button
@@ -68,9 +71,13 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:layout_marginEnd="16dp"
-        android:text="@string/zoom_out"
+        android:layout_marginEnd="40dp"
+        android:insetLeft="10dp"
+        android:insetRight="10dp"
         android:onClick="clickZoomOut"
+        android:text="-"
+        android:textColor="@color/white"
+        android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -130,8 +137,8 @@
             android:id="@+id/remainingEnergy"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="4dp"
             android:text="@string/remaining_energy"
+            android:textSize="16sp"
             app:layout_constraintBottom_toTopOf="@+id/energyBar"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.128"
@@ -142,28 +149,26 @@
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:progress="100"
-            tools:layout_editor_absoluteX="38dp"
-            tools:layout_editor_absoluteY="613dp" />
+            android:progress="100" />
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/linearLayout4"
         android:layout_width="330dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="36dp"
+        android:layout_marginBottom="48dp"
         android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.493"
+        app:layout_constraintHorizontal_bias="0.506"
         app:layout_constraintStart_toStartOf="parent">
 
         <TextView
             android:id="@+id/forwardSensorText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingRight="5dp"
-            android:text="Forward:" />
+            android:paddingEnd="5dp"
+            android:text="@string/forward" />
 
         <ImageView
             android:id="@+id/forwardSensorLight"
@@ -175,9 +180,9 @@
             android:id="@+id/leftSensorText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingLeft="15dp"
-            android:paddingRight="5dp"
-            android:text="Left:" />
+            android:paddingStart="15dp"
+            android:paddingEnd="5dp"
+            android:text="@string/left" />
 
         <ImageView
             android:id="@+id/leftSensorLight"
@@ -189,9 +194,9 @@
             android:id="@+id/rightSensorText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingLeft="15dp"
-            android:paddingRight="5dp"
-            android:text="Right:" />
+            android:paddingStart="15dp"
+            android:paddingEnd="5dp"
+            android:text="@string/right" />
 
         <ImageView
             android:id="@+id/rightSensorLight"
@@ -203,9 +208,9 @@
             android:id="@+id/backwardSensorText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingLeft="15dp"
-            android:paddingRight="5dp"
-            android:text="Backward" />
+            android:paddingStart="15dp"
+            android:paddingEnd="5dp"
+            android:text="@string/backward" />
 
         <ImageView
             android:id="@+id/backwardSensorLight"
@@ -219,11 +224,11 @@
         android:id="@+id/sensorState"
         android:layout_width="134dp"
         android:layout_height="21dp"
-        android:layout_marginBottom="4dp"
-        android:text="Sensor State:"
+        android:text="@string/sensor_state"
+        android:textSize="16sp"
         app:layout_constraintBottom_toTopOf="@+id/linearLayout4"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.144"
+        app:layout_constraintHorizontal_bias="0.148"
         app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

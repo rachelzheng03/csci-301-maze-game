@@ -1,5 +1,7 @@
 package edu.wm.cs.cs301.RachelZheng.gui;
 
+import static edu.wm.cs.cs301.RachelZheng.gui.PlayAnimationActivity.BACK_TO_TITLE;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
@@ -24,7 +26,6 @@ public class AMazeActivity extends AppCompatActivity implements AdapterView.OnIt
     static final String MAZE_ALGORITHM="edu.wm.cs.cs301.RachelZheng.MAZE_ALGORITHM";
     static final String MAZE_ROOMS="edu.wm.cs.cs301.RachelZheng.MAZE_ROOMS";
     static final String SEED = "edu.wm.cs.cs301.RachelZheng.SEED" ;
-
     static final String SHARED_PREFS="sharedPrefs";
 
     SeekBar seekBar; //seekbar for choosing maze size
@@ -39,6 +40,7 @@ public class AMazeActivity extends AppCompatActivity implements AdapterView.OnIt
     Spinner roomSpinner;
     final String[] algorithmList = { "DFS", "Prims", "Boruvka" };
     final String[] roomOptIn = {"Yes", "No"};
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -99,7 +101,7 @@ public class AMazeActivity extends AppCompatActivity implements AdapterView.OnIt
             @Override
             public void onClick(View view) {
                 loadOldMazeConfig();
-                Log.v("AMA","Revisit Configurations: "+"maze size: "+mazeSize+" maze algorithm: "+mazeAlgorithm+" rooms: "+rooms+" seed: "+seed);
+                Log.v("AMazeActivity","Revisit Configurations: "+"maze size: "+mazeSize+" maze algorithm: "+mazeAlgorithm+" rooms: "+rooms+" seed: "+seed);
                 openGeneratingActivity();
             }
         });
