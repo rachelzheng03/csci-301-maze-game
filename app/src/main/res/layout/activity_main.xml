@@ -26,11 +26,11 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="50dp"
-        android:fontFamily="monospace"
+        android:fontFamily="serif-monospace"
         android:text="@string/welcome"
         android:textAlignment="center"
         android:textColor="@color/dark_red"
-        android:textSize="48sp"
+        android:textSize="52sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
@@ -56,13 +56,13 @@
             android:id="@+id/mazeSize"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="serif-monospace"
             android:text="@string/mazeSize"
             android:textAlignment="textStart"
             android:textColor="@color/dark_red"
-            android:textSize="25sp"
+            android:textSize="28sp"
             android:textStyle="bold"
-            app:layout_constraintTop_toTopOf="@+id/linearLayout"
-            />
+            app:layout_constraintTop_toTopOf="@+id/linearLayout" />
 
         <SeekBar
             android:id="@+id/seekBar"
@@ -81,10 +81,11 @@
             android:id="@+id/showProgress"
             android:layout_width="375dp"
             android:layout_height="wrap_content"
+            android:fontFamily="serif-monospace"
             android:text="Level: 0"
             android:textAlignment="textEnd"
             android:textColor="@color/red"
-            android:textSize="20sp"
+            android:textSize="22sp"
             android:textStyle="bold"
             android:visibility="visible" />
 
@@ -92,9 +93,11 @@
             android:id="@+id/algorithm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="serif-monospace"
             android:text="@string/mazeAlgorithm"
             android:textColor="@color/dark_red"
-            android:textSize="25sp"
+            android:textSize="26sp"
             android:textStyle="bold" />
 
         <Spinner
@@ -109,10 +112,11 @@
             android:id="@+id/roomOption"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="serif-monospace"
             android:paddingTop="45dp"
             android:text="@string/rooms"
             android:textColor="@color/dark_red"
-            android:textSize="25sp"
+            android:textSize="28sp"
             android:textStyle="bold" />
 
         <Spinner
@@ -130,24 +134,28 @@
         android:id="@+id/button3"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="140dp"
+        android:layout_marginBottom="128dp"
         android:backgroundTint="#590101"
+        android:fontFamily="serif-monospace"
         android:text="@string/revisit"
         android:textColor="#9C9292"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/button4"
-        app:layout_constraintHorizontal_bias="0.168"
+        app:layout_constraintHorizontal_bias="0.174"
         app:layout_constraintStart_toStartOf="parent" />
 
     <Button
         android:id="@+id/button4"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="140dp"
+        android:layout_marginEnd="28dp"
+        android:layout_marginBottom="128dp"
         android:backgroundTint="#590101"
+        android:fontFamily="serif-monospace"
         android:text="@string/explore"
         android:textColor="#9C9292"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
@@ -155,7 +163,8 @@
         android:id="@+id/objective"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="48dp"
+        android:layout_marginBottom="32dp"
+        android:fontFamily="serif-monospace"
         android:paddingLeft="15dp"
         android:paddingRight="15dp"
         android:text="@string/objective_message"
@@ -165,6 +174,7 @@
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="@+id/ghostBride"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent" />
 
 

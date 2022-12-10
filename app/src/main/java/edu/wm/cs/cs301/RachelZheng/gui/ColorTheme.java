@@ -22,7 +22,7 @@ public class ColorTheme {
 	 */
 
 	// General color settings across multiple screens
-	private static final Color greenWM = Color.valueOf(Color.parseColor("#115740"));
+	static final Color greenWM = Color.valueOf(Color.parseColor("#115740"));
 	private static final Color goldWM = Color.valueOf(Color.parseColor("#916f41"));
 	private static final Color blackWM = Color.valueOf(Color.parseColor("#222222"));
 	private static final Color yellowWM = Color.valueOf(Color.parseColor("#FFFF99"));
@@ -31,7 +31,7 @@ public class ColorTheme {
 	// fixed configuration for arms
     private static final Color MAIN_COLOR = greenWM; //new Color(0.4f, 0.4f, 1.0f);
     // fixed configuration for circle surrounding arms
-    private static final Color CIRCLE_HIGHLIGHT = Color.valueOf(1.0f, 1.0f, 1.0f, 0.8f);
+    static final Color CIRCLE_HIGHLIGHT = Color.valueOf(1.0f, 1.0f, 1.0f, 0.8f);
     //Color.decode("#115740").darker();// = new Color(1.0f, 1.0f, 1.0f, 0.8f);
     private static final Color CIRCLE_SHADE = Color.valueOf(1.0f, 1.0f, 1.0f, 0.3f);
     //Color.decode("#115740").brighter(); //new Color(0.0f, 0.0f, 0.0f, 0.2f);

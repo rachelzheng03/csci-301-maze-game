@@ -1,5 +1,8 @@
 package edu.wm.cs.cs301.RachelZheng.gui;
 
+import static edu.wm.cs.cs301.RachelZheng.gui.ColorTheme.CIRCLE_HIGHLIGHT;
+import static edu.wm.cs.cs301.RachelZheng.gui.ColorTheme.greenWM;
+
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;

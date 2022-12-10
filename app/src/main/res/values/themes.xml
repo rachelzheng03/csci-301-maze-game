@@ -7,7 +7,7 @@
         <item name="colorOnPrimary">#4E3A3A</item>
         <!-- Secondary brand color. -->
         <item name="colorSecondary">@color/dark_red</item>
-        <item name="colorSecondaryVariant">#470000</item>
+        <item name="colorSecondaryVariant">#000000</item>
         <item name="colorOnSecondary">@color/black</item>
         <!-- Status bar color. -->
         <item name="android:statusBarColor">@color/black</item>

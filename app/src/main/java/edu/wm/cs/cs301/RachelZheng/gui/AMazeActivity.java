@@ -38,7 +38,7 @@ public class AMazeActivity extends AppCompatActivity implements AdapterView.OnIt
 
     Spinner algorithmSpinner;
     Spinner roomSpinner;
-    final String[] algorithmList = { "DFS", "Prims", "Boruvka" };
+    final String[] algorithmList = { "DFS", "Prim", "Boruvka" };
     final String[] roomOptIn = {"Yes", "No"};
 
 

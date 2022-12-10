@@ -16,8 +16,8 @@ public class CompassRose {
 
 
 	// fixed configuration for arms
-    private static final float MAIN_LENGTH = 0.95f;
-    private static final float MAIN_WIDTH = 0.15f;
+    private static final float MAIN_LENGTH = 1.0f;
+    private static final float MAIN_WIDTH = 0.2f;
 
     // fixed configuration for circle surrounding arms
     private static final int CIRCLE_BORDER = 2;
@@ -92,7 +92,7 @@ public class CompassRose {
         */
 
         // Determine the dimensions for the visualization
-        int width = (int) (scaler * size);
+        int width = (int) (2*size);
         final int armLength = (int) (width * MAIN_LENGTH / 2);
         final int armWidth = (int) (width * MAIN_WIDTH / 2);
 
@@ -109,7 +109,7 @@ public class CompassRose {
          */
         drawBackground(panel);
         drawArms(panel, armLength, armWidth);
-        drawBorderCircle(panel, width); // note: not currently visible due to color settings
+        //drawBorderCircle(panel, width); // note: not currently visible due to color settings
         //drawDirectionMarker(panel, width);
     }
 
@@ -149,11 +149,12 @@ public class CompassRose {
 		// color setting hard coded as white
 		panel.setColor(ColorTheme.getColor(MazeColors.COMPASSROSE_BACKGROUND).toArgb());
 		// determine x,y coordinates for oval
-		final int x = centerX - size;
-		final int y = centerY - size;
+		final int x = centerX-2*size;
+		final int y = centerY-2*size;
+		System.out.println("centerX: "+centerX+ " center Y: "+centerY+"size:"+size);
 		// determine width and height of oval
 		// for a circle both are same, so one variable suffices
-		final int w = 2 * size;// - 2 * CIRCLE_BORDER;
+		final int w = 4 * size;// - 2 * CIRCLE_BORDER;
         panel.addFilledOval(x,y,w,w);
 	}
 
