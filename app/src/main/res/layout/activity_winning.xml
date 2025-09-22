@@ -4,6 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#221A1A"
+    android:backgroundTintMode="src_in"
     tools:context=".gui.WinningActivity">
 
     <TextView
@@ -11,11 +13,15 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="120dp"
+        android:fontFamily="serif-monospace"
         android:text="@string/congratulations"
-        android:textSize="50sp"
+        android:textColor="@color/dark_red"
+        android:textSize="40sp"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        android:textAlignment="center"/>
 
     <LinearLayout
         android:id="@+id/linearLayout2"
@@ -23,6 +29,7 @@
         android:layout_height="wrap_content"
         android:layout_marginLeft="10dp"
         android:layout_marginRight="10dp"
+        android:background="#4AD68F8F"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -34,31 +41,43 @@
             android:id="@+id/totalpathlength"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-smallcaps"
             android:text="@string/total_path_length"
-            android:textSize="25sp" />
+            android:textColor="@color/red"
+            android:textSize="25sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/shortestpathlength"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginVertical="10dp"
+            android:fontFamily="sans-serif-smallcaps"
             android:text="@string/shortest_path_length"
-            android:textSize="25sp" />
+            android:textColor="@color/red"
+            android:textSize="25sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/energyconsumed"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-smallcaps"
             android:text="@string/total_energy_consumption"
-            android:textSize="25sp" />
+            android:textColor="@color/red"
+            android:textSize="25sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/toRestart"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-smallcaps"
         android:text="@string/to_play_again_press_the_back_button"
-        android:textSize="20sp"
+        android:textColor="@color/dark_red"
+        android:textSize="23sp"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

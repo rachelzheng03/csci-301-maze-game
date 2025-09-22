@@ -29,7 +29,7 @@
     <string name="zoom_in">+</string>
     <string name="zoom_out">-</string>
     <string name="remaining_energy">Remaining Energy:</string>
-    <string name="objective_message">Help the ghost bride escape before the groom finds her or be trapped forever!</string>
+    <string name="objective_message">You have unfortunately been chosen as a ghost bride. Escape the maze before the groom finds you!</string>
     <string name="select_speed">Select Speed:</string>
     <string name="slow">Slow</string>
     <string name="normal">Normal</string>
@@ -40,6 +40,6 @@
     <string name="right">Right:</string>
     <string name="backward">Backward:</string>
     <string name="sensor_state">Sensor State:</string>
-    <string name="congratulations">Congratulations!</string>
+    <string name="congratulations">Congratulations! You escaped!</string>
 
 </resources>

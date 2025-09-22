@@ -7,23 +7,23 @@ package edu.wm.cs.cs301.RachelZheng.generation;
  * Its dimensions and positioning of (x,y) coordinates matches
  * with the same notion in the Cells.java class
  * that represents the walls for the maze.
- *  
+ *
  * All methods assume that given (x,y) coordinates are
  * with its legal range {@code[0,width-1],[0,height-1]}
  * such that no additional parameter checks are performed.
  * This is reasonable as this class is used only internally
  * to the package.
- * 
+ *
  * The expected lifecycle for an instance of this class is:
  * a) initialization either by providing a distance matrix
  * with valid distance values or by providing a cells
  * object and calling for {@link #computeDistances(Floorplan) computeDistances}
  * to derive valid distance values, before
  * b) obtaining information on distance values
- * for specific positions as well as information about 
+ * for specific positions as well as information about
  * the exit or starting position for the maze.
- * 
- * This code is refactored code from MazeBuilder.java by 
+ *
+ * This code is refactored code from MazeBuilder.java by
  * Paul Falstad, www.falstad.com, Copyright (C) 1998, all rights reserved
  * Paul Falstad granted permission to modify and use code for teaching purposes.
  * Refactored by Peter Kemper
@@ -36,19 +36,19 @@ public class Distance {
 	/**
 	 * The height of the distance matrix, same as height of maze and cells
 	 */
-	private int height; 
+	private int height;
 	/**
-	 * A matrix of dimension (width x height) with 
+	 * A matrix of dimension (width x height) with
 	 * distance values to the exit of a maze.
 	 * The use of indices between Distance and Cells internal 2D matrices
-	 * is consistent such that (i,j) in dists refers to the same 
+	 * is consistent such that (i,j) in dists refers to the same
 	 * position in cells.
 	 * Warning: class does not enforce encapsulation
 	 * on dists. There are ways to set this reference,
-	 * obtain it and manipulate its content. 
+	 * obtain it and manipulate its content.
 	 */
-	private int[][] dists; 
-	/** 
+	private int[][] dists;
+	/**
 	 * The exit position has a distance of 1
 	 * which is also the minimum of all values in dists.
 	 * Array of length 2, with coordinates (x,y) of exit position.
@@ -60,7 +60,7 @@ public class Distance {
 	 * the maximum of all vaues in dists.
 	 * Array of length 2, with coordinates (x,y) of starting position.
 	 * The field is initially null.
-	 * Can be calculated only after distance values 
+	 * Can be calculated only after distance values
 	 * have been computed or distance matrix has been given
 	 * to this instance.
 	 */
@@ -68,7 +68,7 @@ public class Distance {
 	// Memo: the start position is also stored in the MazeContainer, supports a set method
 	// this could lead to inconsistent settings between MazeContainer and Distance object at runtime.
 	// TODO: avoid redundancy of start position, remove startPosition from Distance, replease with getPositionWithMaxDistance
-	
+
 	/**
 	 * Constructor
 	 * @param w is the width of the maze in the horizontal direction
@@ -81,11 +81,11 @@ public class Distance {
 	}
 	/**
 	 * Constructor that directly uses the given reference.
-	 * Warning: the given parameter is shared, not copied. 
+	 * Warning: the given parameter is shared, not copied.
 	 * This breaks encapsulation and can have side effects.
 	 * This constructor is currently only used in the
 	 * MazeFileReader to hand a 2D array
-	 * that is parsed from a file to a Distance object. 
+	 * that is parsed from a file to a Distance object.
 	 * @param distances is a non-null matrix of appropriate width x height dimension
 	 */
 	public Distance(int[][] distances) {
@@ -115,9 +115,9 @@ public class Distance {
 		startPosition = null;
 	}
 	/**
-	 * Gets access to a width x height array of distances. 
+	 * Gets access to a width x height array of distances.
 	 * Warning, this exposes the internal attribute
-	 * and is intended for read access only. 
+	 * and is intended for read access only.
 	 * Do not modify entries of the returned array.
 	 * @return array with distance values
 	 */
@@ -139,31 +139,33 @@ public class Distance {
 	 * as well as a starting position. It computes a distance
 	 * value for each position (x,y) that represents the number
 	 * of steps through intermediate cells to reach the exit with
-	 * the understanding that one can not cross walls and can 
-	 * only to go an adjacent position if there is no wallboard in 
+	 * the understanding that one can not cross walls and can
+	 * only to go an adjacent position if there is no wallboard in
 	 * between. The exit position is returned for convenience.
-	 * This method provides the main responsibility of the class, 
-	 * namely to determine the distance to the exit position. 
+	 * This method provides the main responsibility of the class,
+	 * namely to determine the distance to the exit position.
 	 * Once called, client classes can use {@link #getDistanceValue(int, int)
-	 * getDistanceValue()}, {@link #getExitPosition() getExitPosition()}, 
+	 * getDistanceValue()}, {@link #getExitPosition() getExitPosition()},
 	 * and {@link #getStartPosition() getStartPosition()}.
 	 * @param cells with information on wallboards for a maze, can not be null, read only
 	 * @return exit position somewhere on the  border
 	 */
 	public int[] computeDistances(Floorplan cells) {
 		// constraint: cells must be of size (width x height)
-		
+
 		// Step 1: find a suitable exit position
 		// Heuristic:
-		// compute temporary distances for a starting point 
-		// (x,y) = (width/2,height/2) 
+		// compute temporary distances for a starting point
+		// (x,y) = (width/2,height/2)
 		// which is located in the center of the maze
 		computeDists(cells, width/2, height/2);
-		// figure out which position is the farthest on the border 
+		// figure out which position is the farthest on the border
 		// to find a candidate for the exit position
 		exitPosition = getPositionWithMaxDistanceOnBorder();
+
 		// Step 2: compute distances with regards to the exit position
 		computeDists(cells, exitPosition[0], exitPosition[1]);
+		assert(countInfinity()==0) : "num infinities: " + countInfinity();
 		return exitPosition ;
 	}
 
@@ -223,9 +225,9 @@ public class Distance {
 	//////////////// private, internal methods ///////////////////////////////
 	//////////////////////////////////////////////////////////////////////////
 	/**
-	 * Finds the most remote point in the maze somewhere on the border. 
+	 * Finds the most remote point in the maze somewhere on the border.
 	 * Requires that distances have been computed beforehand.
-	 * @return array of length 2 encodes position 
+	 * @return array of length 2 encodes position
 	 * {@code (x,y)=(array[0],array[1])}
 	 */
 	private int[] getPositionWithMaxDistanceOnBorder() {
@@ -262,7 +264,7 @@ public class Distance {
 	/**
 	 * For a given candidate position (x,y), the method checks if it
 	 * exceeds the given threshold for the distance value. If so
-	 * it updates the result coordinates accordingly and returns 
+	 * it updates the result coordinates accordingly and returns
 	 * the new threshold value.
 	 * @param x the x coordinate
 	 * @param y the y coordinate
@@ -279,7 +281,7 @@ public class Distance {
 		return d;
 	}
 	/**
-	 * Get the position of the entry with the smallest value. 
+	 * Get the position of the entry with the smallest value.
 	 * If the values of the distance matrix are accurate,
 	 * the result is the exit position.
 	 * @return position with smallest distance
@@ -297,13 +299,13 @@ public class Distance {
 			}
 		return result ;
 	}
-	
+
 	/**
-	 * Define a readable constant to express that we have not 
-	 * found a finite distance value for some (x,y) position 
+	 * Define a readable constant to express that we have not
+	 * found a finite distance value for some (x,y) position
 	 * in matrix dists.
 	 */
-	static final int INFINITY = Integer.MAX_VALUE; 
+	static final int INFINITY = Integer.MAX_VALUE;
 
 	/**
 	 * Computes distances to the given position (ax,ay) for all cells in array dists.
@@ -313,7 +315,7 @@ public class Distance {
 	 */
 	private void computeDists(Floorplan cells, int ax, int ay) {
 		//int x, y;
-		// initialize the distance array with a value for infinity 
+		// initialize the distance array with a value for infinity
 		setAllDistanceValues(INFINITY) ;
 		// set the final distance at the exit position
 		dists[ax][ay] = 1;
@@ -331,13 +333,13 @@ public class Distance {
 		do {
 			// check all entries in the distance array
 			for (int x = 0; x != width; x++) {
-				for (int y = 0; y != height; y++) 
+				for (int y = 0; y != height; y++)
 				{
 					if (dists[x][y] == INFINITY) {
 						continue;
 					}
-					// if the distance is not infinite, 
-					// let's see if the cell has a neighbor that we can update and 
+					// if the distance is not infinite,
+					// let's see if the cell has a neighbor that we can update and
 					// perform a depth first search on.
 					pushDistanceValuesDFS2(cells, x, y);
 				}
@@ -345,10 +347,9 @@ public class Distance {
 			progress = toDoCounter - countInfinity();
 			toDoCounter -= progress; // update to current value
 		} while (0 < progress);
-		//if (0 < countInfinity())
-		//	System.out.println("Distance: ERROR: All positions should have a finite distance to the exit, counted: " + countInfinity() );
-		assert (0 == countInfinity()) : 
-			"All positions should have a finite distance to the exit";
+
+//		assert (0 == countInfinity()) :
+//			"All positions should have a finite distance to the exit";
 		// the computation is not good enough to have truly minimum values
 		saturateDistances(cells);
 	}
@@ -372,7 +373,7 @@ public class Distance {
 		}
 	}
 
-	
+
 	/**
 	 * Sets all values in dists to given value
 	 * @param value
@@ -434,13 +435,13 @@ public class Distance {
 		}
 		return result;
 	}
-	
+
 	/**
 	 * Fix-point iteration on distance matrix.
 	 * @param  cells with information on wallboards for a maze, can not be null, read only
 	 */
 	private void saturateDistances(Floorplan cells) {
-		boolean progress = false; 
+		boolean progress = false;
 		//int count = 0;
 		int[] dir = null;
 		CardinalDirection nextn;
@@ -456,7 +457,7 @@ public class Distance {
 						progress = true; // something changed
 						// follow neighbor on a depth-first-search path
 						dir = nextn.getDxDyDirection();
-						pushDistanceValuesDFS2(cells, x+dir[0], y+dir[1]);		
+						pushDistanceValuesDFS2(cells, x+dir[0], y+dir[1]);
 					}
 				}
 			}
