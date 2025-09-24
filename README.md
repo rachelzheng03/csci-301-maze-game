@@ -8,7 +8,7 @@ On the title screen you can choose the "skill level" (this determines the size o
 
 <p align="center">
   <img src="images/title_screen.png" alt="Title Screen" height="500"/>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="images/generating_screen.png" alt="Generating Screen" height="500"/>
 </p>
 
