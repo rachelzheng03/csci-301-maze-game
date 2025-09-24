@@ -4,7 +4,7 @@
 This is a maze game app created using Java and Android Studio. It features 3 methods of random maze generation (DFS, Prim and Brouvka), a ghost bride themed UI, and an option to choose between manual/autoplay mode. 
 
 ## Player Options
-On the title screen you can choose the "skill level" (this determines the size of the maze), the maze generation method, and whether or not you want the maze to have rooms. To start the game with the maze customizations you have chosen, select the "Explore" button. If you would like to revisit the last maze you played, select the "Revisit" button. Clicking the Explore/Revisit button will take you to the generating screen. While you wait for the maze to generate, you can choose to navigate the maze (manual mode) or select a driver, wallflower or wizard (autoplay mode), to complete the maze for you. If you select one of the two autoplay options, you must also make a selection for the state of the robot/driver sensors. A robot/driver is equipped with 4 sensors, one in each of the cardinal directions, that allows it to sense how far it can move in the corresponing direction before hitting a wall.
+On the title screen you can choose the "skill level" (this determines the size of the maze), the maze generation method, and whether or not you want the maze to have rooms. To start the game with the maze customizations you have chosen, select the "Explore" button. If you would like to revisit the last maze you played, select the "Revisit" button. Clicking the Explore/Revisit button will take you to the generating screen. While you wait for the maze to generate, you can choose to navigate the maze yourself (manual mode) or select a driver, wallflower or wizard (autoplay mode), to complete the maze for you. If you select one of the two autoplay options, you must also make a selection for the state of the robot/driver sensors. A robot/driver is equipped with 4 sensors, one in each of the cardinal directions, that allows it to sense how far it can move in the corresponding direction before hitting a wall.
 
 <div style="display: flex; justify-content: center; gap: 20px;">
   <figure>
@@ -48,4 +48,4 @@ Robot/Driver State:
 </figure>
 
 ## Other Notes
-The JUnit tests for the random maze generation and autoplay functionality can be found at the following: [https://github.com/rachelzheng03/csci-301-maze-logic](https://github.com/rachelzheng03/csci-301-maze-logic).
+The JUnit tests for the random maze generation and autoplay functionality can be found at the following: [https://github.com/rachelzheng03/csci-301-maze-logic/tree/main/MazeByRachelZheng/test](https://github.com/rachelzheng03/csci-301-maze-logic/tree/main/MazeByRachelZheng/test).
