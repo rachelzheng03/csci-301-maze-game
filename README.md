@@ -6,14 +6,11 @@ This is a maze game app created using Java and Android Studio. It features 3 met
 ## Player Options
 On the title screen you can choose the "skill level" (this determines the size of the maze), the maze generation method, and whether or not you want the maze to have rooms. To start the game with the maze customizations you have chosen, select the "Explore" button. If you would like to revisit the last maze you played, select the "Revisit" button. Clicking the Explore/Revisit button will take you to the generating screen. While you wait for the maze to generate, you can choose to navigate the maze yourself (manual mode) or select a driver, wallflower or wizard (autoplay mode), to complete the maze for you. If you select one of the two autoplay options, you must also make a selection for the state of the robot/driver sensors. A robot/driver is equipped with 4 sensors, one in each of the cardinal directions, that allows it to sense how far it can move in the corresponding direction before hitting a wall.
 
-<div style="display: flex; justify-content: center; gap: 20px;">
-  <figure>
-    <img src="images/title_screen.png" alt="Title Screen" height="500"/>
-  </figure>
-  <figure>
-    <img src="images/generating_screen.png" alt="Generating Screen" height="500"/>
-  </figure>
-</div>
+<p align="center">
+  <img src="images/title_screen.png" alt="Title Screen" height="500"/>
+  &nbsp;&nbsp;&nbsp;
+  <img src="images/generating_screen.png" alt="Generating Screen" height="500"/>
+</p>
 
 ## Manual Mode
 Map Options (if you are struggling to solve the maze):
